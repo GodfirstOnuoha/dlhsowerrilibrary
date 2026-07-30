@@ -1,0 +1,2590 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <!-- ============================================================
+       DLHS OWERRI SMART LIBRARY
+       "Learn Smarter. Anywhere. Anytime."
+       Author: DLHS Digital Team
+       Version: 1.0.0
+  ============================================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="DLHS Owerri Smart Library — A centralized eLibrary providing students and educators with digital learning resources including e-notes, textbooks, videos, and interactive materials." />
+  <meta name="keywords" content="DLHS, Owerri, Smart Library, eLibrary, digital learning, e-notes, textbooks, online education, Nigeria" />
+  <meta name="author" content="DLHS Digital Learning Hub" />
+  <meta property="og:title" content="DLHS Owerri Smart Library — Learn Smarter. Anywhere. Anytime." />
+  <meta property="og:description" content="Access digital learning resources including e-notes, textbooks, novels, videos, and interactive materials for academic excellence." />
+  <meta property="og:type" content="website" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://dlhs-smartlibrary.edu.ng/" />
+  <link rel="shortcut icon" href="images/DLHS LOGO 57285671favicon.png" type="image/x-icon">
+  <title>DLHS Owerri Smart Library — Learn Smarter. Anywhere. Anytime.</title>
+
+  <!-- Google Fonts: Ubuntu -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- ============================================================
+       CSS STYLES
+  ============================================================ -->
+  <style>
+    /* ——— CSS Custom Properties ——— */
+    :root {
+      --primary:      #0094dc;
+      --primary-dark: #007ab8;
+      --primary-light:#e6f5fd;
+      --accent:       #e40c77;
+      --accent-dark:  #b8005f;
+      --bg:           #ffffff;
+      --bg-alt:       #f5f5f3;
+      --text:         #1e1e1c;
+      --text-muted:   #6b6b68;
+      --border:       #e2e2df;
+      --sidebar-w:    260px;
+      --sidebar-bg:   #0d1b2a;
+      --sidebar-text: #c8d6e5;
+      --sidebar-act:  #0094dc;
+      --card-shadow:  0 4px 20px rgba(0,0,0,.08);
+      --radius:       12px;
+      --radius-sm:    8px;
+      --transition:   .3s cubic-bezier(.4,0,.2,1);
+      --font:         'Ubuntu', sans-serif;
+    }
+    [data-theme="dark"] {
+      --bg:           #0d1117;
+      --bg-alt:       #161b22;
+      --text:         #e6edf3;
+      --text-muted:   #8b949e;
+      --border:       #30363d;
+      --card-shadow:  0 4px 20px rgba(0,0,0,.4);
+      --primary-light:#0d2a3a;
+      --sidebar-bg:   #010409;
+    }
+
+    /* ——— Reset & Base ——— */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background var(--transition), color var(--transition);
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    button { font-family: var(--font); cursor: pointer; border: none; background: none; }
+
+    /* ——— Preloader ——— */
+    #preloader {
+      position: fixed; inset: 0; z-index: 9999;
+      background: var(--sidebar-bg);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 20px;
+      transition: opacity .6s ease, visibility .6s ease;
+    }
+    #preloader.hidden { opacity: 0; visibility: hidden; }
+    .preloader-logo {
+      font-size: 2rem; font-weight: 700; color: #fff;
+      letter-spacing: -1px;
+    }
+    .preloader-logo span { color: var(--primary); }
+    .preloader-bar {
+      width: 200px; height: 4px;
+      background: rgba(255,255,255,.15);
+      border-radius: 2px; overflow: hidden;
+    }
+    .preloader-bar::after {
+      content: '';
+      display: block; height: 100%;
+      width: 0; background: var(--primary);
+      border-radius: 2px;
+      animation: loadBar 1.8s ease forwards;
+    }
+    @keyframes loadBar { to { width: 100%; } }
+
+    /* ——— Layout Shell ——— */
+    #app { display: flex; min-height: 100vh; }
+
+    /* ======================================================
+       LEFT SIDEBAR NAVIGATION
+    ====================================================== */
+    #sidebar {
+      position: fixed; top: 0; left: 0;
+      width: var(--sidebar-w); height: 100vh;
+      background: var(--sidebar-bg);
+      display: flex; flex-direction: column;
+      z-index: 200;
+      transition: transform var(--transition);
+      overflow-y: auto;
+    }
+    #sidebar::-webkit-scrollbar { width: 4px; }
+    #sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,.1); border-radius: 2px; }
+
+    .sidebar-header {
+      padding: 28px 24px 20px;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .sidebar-logo {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 4px;
+    }
+    .sidebar-logo .logo-icon {
+      width: 40px; height: 40px;
+      background: var(--primary);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .sidebar-logo .logo-icon svg { width: 22px; height: 22px; fill: #fff; }
+    .sidebar-logo .logo-name {
+      font-size: .95rem; font-weight: 700;
+      color: #fff; line-height: 1.2;
+    }
+    .sidebar-logo .logo-name span { color: var(--primary); }
+    .sidebar-tagline {
+      font-size: .72rem; color: rgba(255,255,255,.35);
+      letter-spacing: .03em; padding-left: 52px;
+    }
+
+    /* Sidebar nav groups */
+    .sidebar-nav { padding: 16px 0; flex: 1; }
+    .nav-group { margin-bottom: 4px; }
+    .nav-group-label {
+      font-size: .65rem; font-weight: 500;
+      color: rgba(255,255,255,.3);
+      letter-spacing: .1em; text-transform: uppercase;
+      padding: 12px 24px 6px;
+    }
+    .nav-link {
+      display: flex; align-items: center; gap: 12px;
+      padding: 11px 24px;
+      color: var(--sidebar-text);
+      font-size: .875rem; font-weight: 400;
+      border-left: 3px solid transparent;
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: #fff;
+      background: rgba(0,148,220,.12);
+      border-left-color: var(--primary);
+    }
+    .nav-link.active { font-weight: 500; }
+    .nav-link .nav-icon {
+      width: 18px; height: 18px;
+      opacity: .7; flex-shrink: 0;
+      transition: opacity var(--transition);
+    }
+    .nav-link:hover .nav-icon, .nav-link.active .nav-icon { opacity: 1; }
+
+    /* Sidebar footer */
+    .sidebar-footer {
+      padding: 16px 24px;
+      border-top: 1px solid rgba(255,255,255,.07);
+      font-size: .78rem; color: rgba(255,255,255,.3);
+    }
+    .sidebar-footer a { color: var(--primary); }
+
+    /* ——— Main Content ——— */
+    #main {
+      margin-left: var(--sidebar-w);
+      flex: 1; min-width: 0;
+      display: flex; flex-direction: column;
+    }
+
+    /* ——— Top Bar ——— */
+    #topbar {
+      position: sticky; top: 0; z-index: 100;
+      height: 64px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center;
+      padding: 0 32px; gap: 16px;
+      transition: background var(--transition), box-shadow .3s;
+    }
+    #topbar.scrolled { box-shadow: 0 2px 16px rgba(0,0,0,.06); }
+
+    #menu-toggle {
+      display: none; /* shown on mobile */
+      padding: 8px; border-radius: 8px;
+      color: var(--text);
+      transition: background var(--transition);
+    }
+    #menu-toggle:hover { background: var(--bg-alt); }
+
+    .topbar-search {
+      flex: 1; max-width: 420px;
+      display: flex; align-items: center; gap: 10px;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 40px;
+      padding: 8px 18px;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .topbar-search:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0,148,220,.12);
+    }
+    .topbar-search input {
+      flex: 1; border: none; background: none;
+      font-family: var(--font); font-size: .875rem;
+      color: var(--text); outline: none;
+    }
+    .topbar-search input::placeholder { color: var(--text-muted); }
+    .topbar-search svg { width: 16px; height: 16px; color: var(--text-muted); flex-shrink: 0; }
+
+    .topbar-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+
+    /* Dark mode toggle */
+    #theme-toggle {
+      width: 44px; height: 24px;
+      background: var(--border);
+      border-radius: 12px; position: relative;
+      transition: background var(--transition);
+      flex-shrink: 0;
+    }
+    #theme-toggle.dark { background: var(--primary); }
+    #theme-toggle::after {
+      content: '';
+      position: absolute; top: 3px; left: 3px;
+      width: 18px; height: 18px;
+      background: #fff; border-radius: 50%;
+      transition: transform var(--transition);
+      box-shadow: 0 1px 4px rgba(0,0,0,.2);
+    }
+    #theme-toggle.dark::after { transform: translateX(20px); }
+
+    .topbar-cta {
+      background: var(--primary); color: #fff;
+      padding: 8px 20px; border-radius: 40px;
+      font-size: .85rem; font-weight: 500;
+      transition: background var(--transition), transform var(--transition);
+      white-space: nowrap;
+    }
+    .topbar-cta:hover { background: var(--primary-dark); transform: translateY(-1px); }
+
+    /* Sidebar overlay (mobile) */
+    #overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,.5); z-index: 190;
+    }
+
+    /* ============================================================
+       PAGES — each .page is a full scroll section
+    ============================================================ */
+    .page { display: none; animation: fadeIn .4s ease; }
+    .page.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ——— Section base ——— */
+    .section { padding: 80px 40px; }
+    .section-sm { padding: 48px 40px; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: .75rem; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: var(--primary); margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 700; line-height: 1.2;
+      color: var(--text); margin-bottom: 16px;
+    }
+    .section-subtitle {
+      font-size: 1rem; color: var(--text-muted);
+      max-width: 560px; line-height: 1.7;
+    }
+    .section-head { margin-bottom: 48px; }
+    .section-head.center { text-align: center; }
+    .section-head.center .section-subtitle { margin: 0 auto; }
+
+    /* ——— Cards ——— */
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,.12);
+    }
+    .card-img { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+    .card-body { padding: 24px; }
+    .card-tag {
+      display: inline-block;
+      background: var(--primary-light); color: var(--primary);
+      font-size: .7rem; font-weight: 700;
+      letter-spacing: .08em; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 20px;
+      margin-bottom: 10px;
+    }
+    .card-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; line-height: 1.3; }
+    .card-text { font-size: .875rem; color: var(--text-muted); line-height: 1.6; }
+    .card-footer {
+      padding: 16px 24px;
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: .8rem; color: var(--text-muted);
+    }
+
+    /* Grid layouts */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 28px; }
+
+    /* ——— Buttons ——— */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 28px; border-radius: 40px;
+      font-family: var(--font); font-size: .9rem; font-weight: 500;
+      transition: all var(--transition); cursor: pointer;
+    }
+    .btn-primary { background: var(--primary); color: #fff; border: 2px solid var(--primary); }
+    .btn-primary:hover { background: var(--primary-dark); border-color: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,148,220,.3); }
+    .btn-outline { background: transparent; color: var(--primary); border: 2px solid var(--primary); }
+    .btn-outline:hover { background: var(--primary); color: #fff; transform: translateY(-2px); }
+    .btn-accent { background: var(--accent); color: #fff; border: 2px solid var(--accent); }
+    .btn-accent:hover { background: var(--accent-dark); border-color: var(--accent-dark); transform: translateY(-2px); }
+    .btn-white { background: #fff; color: var(--primary); border: 2px solid #fff; }
+    .btn-white:hover { background: transparent; color: #fff; }
+
+    /* ——— Fade-in scroll animation ——— */
+    .fade-in {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .fade-in-left {
+      opacity: 0; transform: translateX(-30px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .fade-in-left.visible { opacity: 1; transform: translateX(0); }
+    .fade-in-right {
+      opacity: 0; transform: translateX(30px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .fade-in-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* Stagger delays */
+    .delay-1 { transition-delay: .1s; }
+    .delay-2 { transition-delay: .2s; }
+    .delay-3 { transition-delay: .3s; }
+    .delay-4 { transition-delay: .4s; }
+
+    /* ============================================================
+       PAGE 1: HOME
+    ============================================================ */
+
+    /* Hero Slider */
+    #hero-slider {
+      position: relative; overflow: hidden;
+      height: 540px;
+    }
+    .hero-slide {
+      position: absolute; inset: 0;
+      display: flex; align-items: center;
+      opacity: 0; transition: opacity .8s ease;
+      pointer-events: none;
+    }
+    .hero-slide.active { opacity: 1; pointer-events: auto; }
+    .hero-slide-bg {
+      position: absolute; inset: 0;
+      background-size: cover; background-position: center;
+    }
+    .hero-slide-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(13,27,42,.85) 0%, rgba(13,27,42,.4) 60%, transparent 100%);
+    }
+    .hero-slide-content {
+      position: relative; z-index: 2;
+      padding: 0 60px; max-width: 620px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(0,148,220,.25);
+      border: 1px solid rgba(0,148,220,.4);
+      color: #7dd3f8; font-size: .75rem; font-weight: 600;
+      letter-spacing: .08em; text-transform: uppercase;
+      padding: 6px 14px; border-radius: 20px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(6px);
+    }
+    .hero-title {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 700; color: #fff;
+      line-height: 1.15; margin-bottom: 16px;
+    }
+    .hero-title em { color: var(--primary); font-style: normal; }
+    .hero-desc { font-size: 1rem; color: rgba(255,255,255,.75); margin-bottom: 28px; line-height: 1.7; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    /* Slider controls */
+    .slider-controls {
+      position: absolute; bottom: 28px; right: 40px; z-index: 10;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .slider-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: rgba(255,255,255,.4); cursor: pointer;
+      transition: all var(--transition);
+    }
+    .slider-dot.active { background: var(--primary); width: 24px; border-radius: 4px; }
+    .slider-prev, .slider-next {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,255,255,.15); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,.2);
+      transition: background var(--transition);
+    }
+    .slider-prev:hover, .slider-next:hover { background: var(--primary); }
+
+    /* Stats strip */
+    .stats-strip {
+      background: var(--primary);
+      padding: 28px 40px;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 20px; text-align: center;
+    }
+    .stat-item .stat-num {
+      font-size: 2rem; font-weight: 700; color: #fff; display: block;
+      line-height: 1;
+    }
+    .stat-item .stat-label {
+      font-size: .8rem; color: rgba(255,255,255,.7);
+      margin-top: 4px;
+    }
+
+    /* Features grid */
+    .feature-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: all var(--transition);
+      position: relative; overflow: hidden;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0;
+      width: 4px; height: 0;
+      background: var(--primary);
+      transition: height var(--transition);
+    }
+    .feature-card:hover::before { height: 100%; }
+    .feature-card:hover { border-color: var(--primary); box-shadow: var(--card-shadow); }
+    .feature-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: var(--primary-light);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 18px;
+    }
+    .feature-icon svg { width: 26px; height: 26px; color: var(--primary); }
+    .feature-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+    .feature-text { font-size: .875rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* Announcement bar */
+    .announcement-bar {
+      background: var(--accent);
+      color: #fff; font-size: .82rem; font-weight: 500;
+      padding: 10px 40px; display: flex; align-items: center;
+      justify-content: center; gap: 10px;
+      letter-spacing: .02em;
+    }
+    .announcement-bar a { color: #fff; text-decoration: underline; }
+
+    /* Category pills */
+    .category-pills { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 32px; }
+    .pill {
+      padding: 8px 18px; border-radius: 30px;
+      border: 1.5px solid var(--border);
+      font-size: .82rem; font-weight: 500; cursor: pointer;
+      transition: all var(--transition);
+    }
+    .pill:hover, .pill.active {
+      background: var(--primary); color: #fff; border-color: var(--primary);
+    }
+
+    /* Testimonials */
+    #testimonial-slider { position: relative; overflow: hidden; }
+    .testimonial-track { display: flex; transition: transform .6s cubic-bezier(.4,0,.2,1); }
+    .testimonial-slide {
+      min-width: 100%; padding: 0 4px;
+    }
+    .testimonial-card {
+      background: var(--bg-alt); border-radius: var(--radius);
+      padding: 36px; border: 1px solid var(--border);
+      position: relative;
+    }
+    .testimonial-card::before {
+      content: '"';
+      position: absolute; top: 20px; right: 28px;
+      font-size: 6rem; color: var(--primary); opacity: .1;
+      font-family: Georgia, serif; line-height: 1;
+    }
+    .testimonial-text {
+      font-size: 1rem; line-height: 1.75; color: var(--text);
+      margin-bottom: 24px; font-style: italic;
+    }
+    .testimonial-author { display: flex; align-items: center; gap: 14px; }
+    .testimonial-avatar {
+      width: 48px; height: 48px; border-radius: 50%; object-fit: cover;
+      border: 3px solid var(--primary);
+    }
+    .testimonial-name { font-weight: 700; font-size: .9rem; }
+    .testimonial-role { font-size: .78rem; color: var(--text-muted); }
+    .testimonial-nav {
+      display: flex; align-items: center; justify-content: center;
+      gap: 8px; margin-top: 24px;
+    }
+    .t-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--border); cursor: pointer;
+      transition: all var(--transition);
+    }
+    .t-dot.active { background: var(--primary); width: 20px; border-radius: 4px; }
+
+    /* ============================================================
+       PAGE 2: LIBRARY
+    ============================================================ */
+    .resource-card { cursor: pointer; }
+    .resource-card .card-img-wrap {
+      position: relative; overflow: hidden;
+    }
+    .resource-card .card-img-wrap img {
+      width: 100%; height: 180px; object-fit: cover;
+      transition: transform .5s ease;
+    }
+    .resource-card:hover .card-img-wrap img { transform: scale(1.05); }
+    .resource-card .card-overlay {
+      position: absolute; inset: 0;
+      background: rgba(0,148,220,.85);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity var(--transition);
+    }
+    .resource-card:hover .card-overlay { opacity: 1; }
+    .resource-card .card-overlay span {
+      color: #fff; font-weight: 600; font-size: .9rem;
+    }
+    .resource-meta {
+      display: flex; align-items: center; gap: 12px;
+      font-size: .75rem; color: var(--text-muted); margin-top: 10px;
+    }
+    .resource-meta span { display: flex; align-items: center; gap: 4px; }
+
+    /* ============================================================
+       PAGE 3: COURSES
+    ============================================================ */
+    .course-card {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+      box-shadow: var(--card-shadow);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .course-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(0,0,0,.12); }
+    .course-img { width: 100%; height: 200px; object-fit: cover; }
+    .course-body { padding: 20px; }
+    .course-level {
+      font-size: .7rem; font-weight: 700; letter-spacing: .08em;
+      text-transform: uppercase; margin-bottom: 8px;
+    }
+    .course-level.beginner { color: #22c55e; }
+    .course-level.intermediate { color: #f59e0b; }
+    .course-level.advanced { color: var(--accent); }
+    .course-title { font-size: 1rem; font-weight: 700; margin-bottom: 8px; line-height: 1.3; }
+    .course-instructor { font-size: .8rem; color: var(--text-muted); margin-bottom: 12px; }
+    .course-stats {
+      display: flex; gap: 16px;
+      font-size: .78rem; color: var(--text-muted);
+      padding-top: 12px; border-top: 1px solid var(--border);
+    }
+    .course-stats span { display: flex; align-items: center; gap: 4px; }
+    .course-footer {
+      padding: 16px 20px; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .course-price { font-size: 1.1rem; font-weight: 700; color: var(--primary); }
+    .course-price.free { color: #22c55e; }
+
+    /* Progress bars */
+    .progress-bar {
+      background: var(--border); border-radius: 4px; height: 6px; overflow: hidden;
+      margin-top: 6px;
+    }
+    .progress-fill {
+      height: 100%; border-radius: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+
+    /* ============================================================
+       PAGE 4: ABOUT
+    ============================================================ */
+    .about-hero {
+      background: var(--sidebar-bg);
+      padding: 80px 40px;
+      position: relative; overflow: hidden;
+    }
+    .about-hero-content { position: relative; z-index: 2; max-width: 700px; }
+    .about-hero h1 { font-size: clamp(2rem, 4vw, 3rem); color: #fff; font-weight: 700; margin-bottom: 16px; }
+    .about-hero p { color: rgba(255,255,255,.7); font-size: 1.05rem; line-height: 1.75; }
+    .about-hero-decoration {
+      position: absolute; right: -60px; top: -60px;
+      width: 400px; height: 400px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,148,220,.2) 0%, transparent 70%);
+    }
+
+    .team-card {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px;
+      text-align: center; box-shadow: var(--card-shadow);
+      transition: transform var(--transition);
+    }
+    .team-card:hover { transform: translateY(-4px); }
+    .team-avatar {
+      width: 80px; height: 80px; border-radius: 50%;
+      object-fit: cover; margin: 0 auto 16px;
+      border: 4px solid var(--primary-light);
+    }
+    .team-name { font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
+    .team-role { font-size: .8rem; color: var(--primary); font-weight: 500; margin-bottom: 10px; }
+    .team-bio { font-size: .82rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* Values */
+    .value-item {
+      display: flex; gap: 20px; align-items: flex-start;
+      padding: 24px; background: var(--bg-alt);
+      border-radius: var(--radius); border: 1px solid var(--border);
+    }
+    .value-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: var(--primary); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .value-icon svg { width: 22px; height: 22px; }
+    .value-title { font-weight: 700; margin-bottom: 6px; }
+    .value-text { font-size: .875rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* Timeline */
+    .timeline { position: relative; padding-left: 40px; }
+    .timeline::before {
+      content: ''; position: absolute; left: 8px; top: 0; bottom: 0;
+      width: 2px; background: var(--border);
+    }
+    .timeline-item { position: relative; margin-bottom: 32px; }
+    .timeline-dot {
+      position: absolute; left: -36px; top: 4px;
+      width: 16px; height: 16px; border-radius: 50%;
+      background: var(--primary); border: 3px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+    .timeline-year { font-size: .8rem; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+    .timeline-title { font-weight: 700; margin-bottom: 4px; }
+    .timeline-text { font-size: .875rem; color: var(--text-muted); }
+
+    /* ============================================================
+       PAGE 5: CONTACT
+    ============================================================ */
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px;
+      align-items: start;
+    }
+    .contact-info h2 { font-size: 1.8rem; font-weight: 700; margin-bottom: 16px; }
+    .contact-info p { color: var(--text-muted); margin-bottom: 32px; line-height: 1.7; }
+    .contact-detail {
+      display: flex; align-items: flex-start; gap: 16px; margin-bottom: 20px;
+    }
+    .contact-detail-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: var(--primary-light); color: var(--primary);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-detail-icon svg { width: 20px; height: 20px; }
+    .contact-detail-label { font-size: .75rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 2px; }
+    .contact-detail-value { font-size: .9rem; font-weight: 500; }
+
+    /* Form */
+    .form-group { margin-bottom: 20px; }
+    .form-label { display: block; font-size: .82rem; font-weight: 600; margin-bottom: 6px; }
+    .form-input, .form-select, .form-textarea {
+      width: 100%; padding: 12px 16px;
+      background: var(--bg-alt); border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm); font-family: var(--font); font-size: .9rem;
+      color: var(--text); outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--primary); box-shadow: 0 0 0 3px rgba(0,148,220,.12);
+    }
+    .form-textarea { resize: vertical; min-height: 130px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-hint { font-size: .75rem; color: var(--text-muted); margin-top: 4px; }
+
+    /* Map placeholder */
+    .map-placeholder {
+      background: var(--bg-alt); border: 1px solid var(--border);
+      border-radius: var(--radius); height: 280px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 12px; color: var(--text-muted);
+      font-size: .9rem; margin-top: 32px;
+    }
+
+    /* ============================================================
+       PAGE 6: FAQ
+    ============================================================ */
+    .faq-item {
+      border: 1px solid var(--border); border-radius: var(--radius);
+      margin-bottom: 12px; overflow: hidden;
+      transition: border-color var(--transition);
+    }
+    .faq-item.open { border-color: var(--primary); }
+    .faq-question {
+      width: 100%; display: flex; align-items: center;
+      justify-content: space-between; gap: 16px;
+      padding: 20px 24px; text-align: left;
+      font-size: .95rem; font-weight: 600; color: var(--text);
+      background: transparent; cursor: pointer;
+      transition: background var(--transition);
+    }
+    .faq-question:hover { background: var(--bg-alt); }
+    .faq-item.open .faq-question { background: var(--primary-light); color: var(--primary); }
+    .faq-chevron {
+      width: 20px; height: 20px; flex-shrink: 0;
+      color: var(--text-muted); transition: transform var(--transition);
+    }
+    .faq-item.open .faq-chevron { transform: rotate(180deg); color: var(--primary); }
+    .faq-answer {
+      max-height: 0; overflow: hidden;
+      transition: max-height .4s ease, padding .3s ease;
+      padding: 0 24px;
+      font-size: .9rem; color: var(--text-muted); line-height: 1.7;
+    }
+    .faq-item.open .faq-answer { max-height: 300px; padding: 0 24px 20px; }
+
+    /* ============================================================
+       PAGE 7: EVENTS
+    ============================================================ */
+    .event-card {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+      display: flex; box-shadow: var(--card-shadow);
+      transition: transform var(--transition);
+    }
+    .event-card:hover { transform: translateY(-3px); }
+    .event-date-block {
+      background: var(--primary); color: #fff;
+      padding: 20px 24px; text-align: center;
+      display: flex; flex-direction: column; justify-content: center;
+      min-width: 90px;
+    }
+    .event-day { font-size: 2rem; font-weight: 700; line-height: 1; }
+    .event-month { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; opacity: .8; }
+    .event-details { padding: 20px 24px; flex: 1; }
+    .event-title { font-weight: 700; font-size: 1rem; margin-bottom: 6px; }
+    .event-meta { display: flex; gap: 16px; font-size: .8rem; color: var(--text-muted); flex-wrap: wrap; }
+    .event-meta span { display: flex; align-items: center; gap: 4px; }
+    .event-description { font-size: .875rem; color: var(--text-muted); margin-top: 8px; line-height: 1.6; }
+
+    /* ============================================================
+       PAGE 8: DASHBOARD (My Learning)
+    ============================================================ */
+    .dashboard-welcome {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      border-radius: var(--radius); padding: 32px;
+      color: #fff; margin-bottom: 32px;
+      position: relative; overflow: hidden;
+    }
+    .dashboard-welcome::after {
+      content: '';
+      position: absolute; right: -40px; bottom: -40px;
+      width: 200px; height: 200px; border-radius: 50%;
+      background: rgba(255,255,255,.05);
+    }
+    .dashboard-welcome h2 { font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; }
+    .dashboard-welcome p { opacity: .8; font-size: .9rem; }
+    .dashboard-stat-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px; margin-bottom: 32px;
+    }
+    .d-stat {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px;
+      box-shadow: var(--card-shadow);
+    }
+    .d-stat-label { font-size: .75rem; color: var(--text-muted); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; margin-bottom: 8px; }
+    .d-stat-value { font-size: 1.8rem; font-weight: 700; color: var(--text); }
+    .d-stat-value span { font-size: 1rem; color: var(--text-muted); font-weight: 400; }
+
+    .my-course-item {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px;
+      display: flex; gap: 16px; align-items: center;
+      box-shadow: var(--card-shadow); margin-bottom: 12px;
+    }
+    .my-course-thumb {
+      width: 72px; height: 72px; border-radius: var(--radius-sm);
+      object-fit: cover; flex-shrink: 0;
+    }
+    .my-course-info { flex: 1; }
+    .my-course-title { font-weight: 700; font-size: .9rem; margin-bottom: 4px; }
+    .my-course-instructor { font-size: .78rem; color: var(--text-muted); margin-bottom: 8px; }
+    .my-course-progress-label { display: flex; justify-content: space-between; font-size: .75rem; color: var(--text-muted); margin-bottom: 4px; }
+
+    /* ============================================================
+       PARALLAX SECTION (between pages)
+    ============================================================ */
+    .parallax-section {
+      position: relative; height: 360px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .parallax-bg {
+      position: absolute; inset: -40px;
+      background-size: cover; background-position: center;
+      background-attachment: fixed;
+    }
+    .parallax-overlay {
+      position: absolute; inset: 0;
+      background: rgba(13,27,42,.75);
+    }
+    .parallax-content {
+      position: relative; z-index: 2;
+      text-align: center; color: #fff; padding: 0 40px;
+    }
+    .parallax-content h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 700; margin-bottom: 16px; }
+    .parallax-content p { font-size: 1rem; opacity: .8; max-width: 560px; margin: 0 auto 28px; }
+
+    /* ============================================================
+       BACK TO TOP
+    ============================================================ */
+    #back-top {
+      position: fixed; bottom: 32px; right: 32px;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--primary); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 16px rgba(0,148,220,.4);
+      opacity: 0; transform: translateY(20px);
+      transition: all var(--transition); z-index: 300;
+      pointer-events: none;
+    }
+    #back-top.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    #back-top:hover { background: var(--primary-dark); transform: translateY(-2px); }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: var(--sidebar-bg); color: rgba(255,255,255,.5);
+      padding: 20px 40px;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: .8rem; flex-wrap: wrap; gap: 12px;
+    }
+    footer a { color: rgba(255,255,255,.5); transition: color var(--transition); }
+    footer a:hover { color: var(--primary); }
+    .footer-social { display: flex; gap: 14px; }
+    .footer-social a {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: rgba(255,255,255,.07);
+      display: flex; align-items: center; justify-content: center;
+      transition: background var(--transition);
+    }
+    .footer-social a:hover { background: var(--primary); }
+    .footer-social svg { width: 15px; height: 15px; fill: currentColor; color: rgba(255,255,255,.6); }
+
+    /* ============================================================
+       RESPONSIVE — MOBILE
+    ============================================================ */
+    @media (max-width: 900px) {
+      #sidebar { transform: translateX(-100%); }
+      #sidebar.open { transform: translateX(0); }
+      #main { margin-left: 0; }
+      #menu-toggle { display: flex; }
+      #overlay { display: block; opacity: 0; pointer-events: none; transition: opacity var(--transition); }
+      #overlay.show { opacity: 1; pointer-events: auto; }
+
+      .section { padding: 56px 20px; }
+      .section-sm { padding: 32px 20px; }
+      #topbar { padding: 0 16px; }
+      .topbar-search { max-width: none; }
+      .topbar-cta { display: none; }
+
+      #hero-slider { height: 420px; }
+      .hero-slide-content { padding: 0 24px; }
+      .hero-title { font-size: 1.6rem; }
+
+      .stats-strip { grid-template-columns: repeat(2, 1fr); padding: 24px 20px; }
+      .slider-controls { right: 16px; bottom: 16px; }
+
+      .contact-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .parallax-section { height: 280px; }
+      footer { justify-content: center; text-align: center; }
+
+      .event-card { flex-direction: column; }
+      .event-date-block { flex-direction: row; gap: 8px; align-items: center; }
+    }
+
+    @media (max-width: 600px) {
+      .grid-3, .grid-4, .grid-2 { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; }
+      .btn { justify-content: center; }
+      .stats-strip { grid-template-columns: repeat(2, 1fr); }
+      .dashboard-stat-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* ——— Utility ——— */
+    .text-center { text-align: center; }
+    .text-primary { color: var(--primary); }
+    .text-accent { color: var(--accent); }
+    .text-muted { color: var(--text-muted); }
+    .mt-8 { margin-top: 8px; }
+    .mt-16 { margin-top: 16px; }
+    .mt-24 { margin-top: 24px; }
+    .mt-32 { margin-top: 32px; }
+    .mb-24 { margin-bottom: 24px; }
+    .gap-16 { gap: 16px; }
+    .d-flex { display: flex; }
+    .align-center { align-items: center; }
+    .flex-wrap { flex-wrap: wrap; }
+    .alt-bg { background: var(--bg-alt); }
+    .badge {
+      display: inline-block; padding: 3px 10px;
+      border-radius: 20px; font-size: .7rem; font-weight: 700;
+      letter-spacing: .05em;
+    }
+    .badge-primary { background: var(--primary-light); color: var(--primary); }
+    .badge-accent { background: rgba(228,12,119,.1); color: var(--accent); }
+    .badge-green { background: rgba(34,197,94,.1); color: #16a34a; }
+    .divider { height: 1px; background: var(--border); margin: 0; }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     PRELOADER
+============================================================ -->
+<div id="preloader">
+  <div class="preloader-logo">DLHS Owerri <span>Library</span></div>
+  <div class="preloader-bar"></div>
+</div>
+
+<!-- ============================================================
+     SIDEBAR OVERLAY (mobile)
+============================================================ -->
+<div id="overlay" onclick="closeSidebar()"></div>
+
+<!-- ============================================================
+     BACK TO TOP BUTTON
+============================================================ -->
+<button id="back-top" aria-label="Back to top" onclick="scrollToTop()">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+
+<!-- ============================================================
+     APP SHELL
+============================================================ -->
+<div id="app">
+
+  <!-- ==================== SIDEBAR ==================== -->
+  <nav id="sidebar" aria-label="Main navigation">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          <img src="images/DLHS LOGO 57285671favicon.png" alt="DLHS Owerri Logo">
+        </div>
+        <div class="logo-name">DLHS Owerri <span>Library</span></div>
+      </div>
+      <div class="sidebar-tagline">Learn Smarter. Anywhere. Anytime.</div>
+    </div>
+
+    <div class="sidebar-nav">
+      <div class="nav-group-label">Main</div>
+      <a class="nav-link active" onclick="showPage('home')" data-page="home">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Home
+      </a>
+      <a class="nav-link" onclick="showPage('library')" data-page="library">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+        E-Library
+      </a>
+      <a class="nav-link" onclick="showPage('courses')" data-page="courses">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        Courses
+      </a>
+      <a class="nav-link" onclick="showPage('events')" data-page="events">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Events
+      </a>
+
+      <div class="nav-group-label" style="margin-top:8px">Learning</div>
+      <a class="nav-link" onclick="showPage('dashboard')" data-page="dashboard">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Games
+      </a>
+      <a class="nav-link" onclick="showPage('faq')" data-page="faq">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        FAQ
+      </a>
+
+      <div class="nav-group-label" style="margin-top:8px">Info</div>
+      <a class="nav-link" onclick="showPage('about')" data-page="about">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        About Us
+      </a>
+      <a class="nav-link" onclick="showPage('contact')" data-page="contact">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.18 19.79 19.79 0 01.22 4.6 2 2 0 012.18 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 9a16 16 0 006 6l.44-.44a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+        Contact
+      </a>
+    </div>
+
+    <div class="sidebar-footer">
+      &copy; <script>document.write(new Date().getFullYear())</script> DLHS Owerri. Powered by <a href="#">DLHS Digital</a>
+    </div>
+  </nav>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <div id="main">
+
+    <!-- ——— TOP BAR ——— -->
+    <header id="topbar">
+      <button id="menu-toggle" onclick="toggleSidebar()" aria-label="Toggle menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+
+      <div class="topbar-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="text" placeholder="Search books, courses, resources…" aria-label="Search" />
+      </div>
+
+      <div class="topbar-actions">
+        <span style="font-size:.78rem;color:var(--text-muted);white-space:nowrap">Dark mode</span>
+        <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode"></button>
+        <a class="topbar-cta btn" onclick="showPage('library')">Browse Library</a>
+      </div>
+    </header>
+
+    <!-- ============================================================
+         PAGE: HOME
+    ============================================================ -->
+    <div id="page-home" class="page active">
+
+      <!-- Announcement Bar -->
+      <div class="announcement-bar">
+        📢 &nbsp; New semester resources are now available! &nbsp;
+        <a onclick="showPage('library')">Browse e-notes →</a>
+      </div>
+
+      <!-- Hero Slider -->
+      <section id="hero-slider" aria-label="Featured content slider">
+        <!-- Slide 1 -->
+        <div class="hero-slide active">
+          <div class="hero-slide-bg" style="background-image:url('images/Gateway.png')"></div>
+          <div class="hero-slide-overlay"></div>
+          <div class="hero-slide-content">
+            <div class="hero-badge">🎓 Academic Session 2026/2027</div>
+            <h1 class="hero-title">Your <em>Digital Gateway</em><br>to Academic Excellence</h1>
+            <p class="hero-desc">Access thousands of e-textbooks, past question papers, lecture notes, and interactive materials — all in one centralized smart library.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" onclick="showPage('library')">Explore Library</a>
+              <a class="btn btn-white" onclick="showPage('courses')">View Courses</a>
+            </div>
+          </div>
+        </div>
+        <!-- Slide 2 -->
+        <div class="hero-slide">
+          <div class="hero-slide-bg" style="background-image:url('images/Textbooks.png')"></div>
+          <div class="hero-slide-overlay"></div>
+          <div class="hero-slide-content">
+            <div class="hero-badge">📚 New Arrivals</div>
+            <h1 class="hero-title">Thousands of <em>Textbooks</em><br>at Your Fingertips</h1>
+            <p class="hero-desc">From science and technology to arts and humanities, our growing collection covers every subject across all academic levels.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" onclick="showPage('library')">Browse Textbooks</a>
+              <a class="btn btn-white" onclick="showPage('about')">Our Story</a>
+            </div>
+          </div>
+        </div>
+        <!-- Slide 3 -->
+        <div class="hero-slide">
+          <div class="hero-slide-bg" style="background-image:url('images/grow.png')"></div>
+          <div class="hero-slide-overlay"></div>
+          <div class="hero-slide-content">
+            <div class="hero-badge">🎥 Video Learning</div>
+            <h1 class="hero-title">Watch, Learn &<br><em>Grow Smarter</em></h1>
+            <p class="hero-desc">Engage with high-quality video lectures, documentary resources, and interactive simulations curated by expert educators.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" onclick="showPage('courses')">Start Learning</a>
+              <!-- <a class="btn btn-white" onclick="showPage('contact')">Get Access</a> -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Slider Controls -->
+        <div class="slider-controls">
+          <button class="slider-prev" onclick="heroSlide(-1)" aria-label="Previous slide">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div id="hero-dots">
+            <span class="slider-dot active" onclick="goToSlide(0)"></span>
+            <span class="slider-dot" onclick="goToSlide(1)"></span>
+            <span class="slider-dot" onclick="goToSlide(2)"></span>
+          </div>
+          <button class="slider-next" onclick="heroSlide(1)" aria-label="Next slide">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Features Section -->
+      <section class="section alt-bg">
+        <div class="container">
+          <div class="section-head center fade-in">
+            <div class="section-label">Why Choose Us</div>
+            <h2 class="section-title">Everything You Need to Learn Effectively</h2>
+            <p class="section-subtitle">The DLHS Digital Learning Hub brings together all the tools and resources that students and educators need to thrive in a modern academic environment.</p>
+          </div>
+          <div class="grid-3">
+            <div class="feature-card fade-in delay-1">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+              </div>
+              <div class="feature-title">Vast E-Library Collection</div>
+              <p class="feature-text">Access over 12,000 digital textbooks, novels, journals, and academic papers across all subjects — available 24/7 from any device.</p>
+            </div>
+            <div class="feature-card fade-in delay-2">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+              </div>
+              <div class="feature-title">Video Lecture Library</div>
+              <p class="feature-text">Stream recorded lectures, educational documentaries, and subject-specific video tutorials produced by qualified educators.</p>
+            </div>
+            <div class="feature-card fade-in delay-3">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+              </div>
+              <div class="feature-title">Structured E-Notes</div>
+              <p class="feature-text">Download detailed, teacher-verified e-notes organized by subject, class, and topic. Print or read digitally on any device.</p>
+            </div>
+            <div class="feature-card fade-in delay-1">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              </div>
+              <div class="feature-title">Interactive Online Courses</div>
+              <p class="feature-text">Enroll in structured online courses with quizzes, assignments, and progress tracking designed for secondary and tertiary students.</p>
+            </div>
+            <div class="feature-card fade-in delay-2">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div class="feature-title">Learn at Your Own Pace</div>
+              <p class="feature-text">No strict schedules. Access all resources whenever it suits you — during school hours, evenings, weekends, or holidays.</p>
+            </div>
+            <div class="feature-card fade-in delay-3">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+              </div>
+              <div class="feature-title">Educator Support Tools</div>
+              <p class="feature-text">Teachers can upload resources, create reading lists, monitor student engagement, and share materials with their classes directly.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /page-home -->
+
+    <!-- ============================================================
+         PAGE: E-LIBRARY
+    ============================================================ -->
+    <div id="page-library" class="page">
+      <section class="section">
+        <div class="container">
+          <div class="section-head fade-in">
+            <div class="section-label">Digital Collection</div>
+            <h2 class="section-title">The DLHS Digital Library</h2>
+            <p class="section-subtitle">Browse our comprehensive collection of educational resources — from core textbooks to supplementary reading materials and multimedia content.</p>
+          </div>
+
+          <!-- Search bar -->
+          <div class="fade-in" style="margin-bottom:32px">
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+              <div class="topbar-search" style="max-width:460px;flex:1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input id="library-search-input" type="text" placeholder="Search by title, author, or subject…" />
+                <button id="library-search-clear" type="button" aria-label="Clear search" style="display:none;color:var(--text-muted);padding:2px;border-radius:50%;line-height:1" onclick="clearLibrarySearch()">✕</button>
+              </div>
+              <select id="library-class-select" name="class" class="form-select" style="width:auto;flex-shrink:0">
+                <option value="" selected>Choose a Class</option>
+                <option>BASIC 7</option>
+                <option>BASIC 8</option>
+                <option>BASIC 9</option>
+                <option>SS 1</option>
+                <option>SS 2</option>
+                <option>SS 3</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="library-empty-state" class="fade-in" style="display:flex;align-items:center;justify-content:center;gap:24px;padding:36px;border:2px dashed var(--border);border-radius:var(--radius);color:var(--text-muted);text-align:left">
+            <div style="font-size:3rem">📄</div>
+            <div>
+              <h3 style="font-size:1.2rem;font-weight:700;margin-bottom:10px;color:var(--text);">Choose a class to view the e-notes on all subjects</h3>
+              <p style="max-width:580px;line-height:1.75;margin:0;">Select your year group from the dropdown above to load curriculum-aligned PDF study notes for all subjects in that class.</p>
+            </div>
+          </div>
+
+          <div id="library-notes-section" class="fade-in" style="display:none">
+            <h3 id="library-notes-title" class="fade-in" style="font-size:1.1rem;font-weight:700;margin-bottom:20px;padding-bottom:10px;border-bottom:2px solid var(--border)">📄 E-Notes & Study Materials</h3>
+            <div id="library-notes-grid" class="grid-3 mb-24"></div>
+            <div id="library-notes-footer" class="text-center fade-in" style="display:none">
+              <a class="btn btn-primary">Load More Resources</a>
+              <p class="text-muted mt-8" style="font-size:.82rem">Showing top PDF e-notes for this class.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div><!-- /page-library -->
+
+    <!-- ============================================================
+         PAGE: COURSES
+    ============================================================ -->
+    <div id="page-courses" class="page">
+      <section class="section">
+        <div class="container">
+          <div class="section-head fade-in">
+            <div class="section-label">Online Learning</div>
+            <h2 class="section-title">Structured Online Courses</h2>
+            <p class="section-subtitle">This section is currently under construction. New courses will be published soon.</p>
+          </div>
+
+          <div class="card fade-in" style="padding:36px;text-align:center;border:2px dashed var(--border);border-radius:var(--radius)">
+            <div style="font-size:3rem;margin-bottom:12px">🚧</div>
+            <h3 style="font-size:1.2rem;font-weight:700;margin-bottom:10px">Under Construction</h3>
+            <p style="color:var(--text-muted);max-width:560px;margin:0 auto;line-height:1.75">Our online course portal is being prepared. Please check back soon for upcoming lessons, quizzes, and certification-ready courses.</p>
+          </div>
+        </div>
+      </section>
+    </div><!-- /page-courses -->
+
+    <!-- ============================================================
+         PAGE: EVENTS
+    ============================================================ -->
+    <div id="page-events" class="page">
+      <section class="section">
+        <div class="container">
+          <div class="section-head fade-in">
+            <div class="section-label">Calendar</div>
+            <h2 class="section-title">Upcoming Events & Programs</h2>
+            <p class="section-subtitle">This section is currently coming soon. New events will be announced shortly.</p>
+          </div>
+
+          <div class="card fade-in" style="padding:36px;text-align:center;border:2px dashed var(--border);border-radius:var(--radius)">
+            <div style="font-size:3rem;margin-bottom:12px">🗓️</div>
+            <h3 style="font-size:1.2rem;font-weight:700;margin-bottom:10px">Coming Soon</h3>
+            <p style="color:var(--text-muted);max-width:560px;margin:0 auto;line-height:1.75">We are preparing the event calendar and upcoming programs. Please check back soon for announcements and registration details.</p>
+          </div>
+        </div>
+      </section>
+    </div><!-- /page-events -->
+
+    <!-- ============================================================
+         PAGE: DASHBOARD (My Learning)
+    ============================================================ -->
+    <div id="page-dashboard" class="page">
+      <section class="section">
+        <div class="container">
+
+          <div class="dashboard-welcome fade-in">
+            <div style="position:relative;z-index:2">
+              <h2>Test Your Knowledge 👋</h2>
+              <p>Feel free to test your understanding of the Bible, Maths and English with our quick quiz!</p>
+              <div style="display:flex;gap:12px;margin-top:20px;flex-wrap:wrap">
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Bible Quiz -->
+          <h3 class="fade-in mt-32" style="font-size:1.1rem;font-weight:700;margin-bottom:20px">📖 Quick Bible Quiz</h3>
+          <div class="card fade-in" style="padding:24px;border:1px solid var(--border);border-radius:var(--radius)">
+            <div id="bible-quiz-intro">
+              <p style="color:var(--text-muted);margin-bottom:16px;line-height:1.7">Challenge yourself with a fresh round of 10 random Bible questions every time you play.</p>
+              <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+                <input id="bible-quiz-username" class="form-input" type="text" placeholder="Enter your name" style="max-width:240px" />
+                <button id="bible-quiz-start" class="btn btn-primary" type="button">Start Game</button>
+              </div>
+              <div id="bible-quiz-message" style="margin-top:12px;color:var(--text-muted);font-size:.92rem"></div>
+            </div>
+
+            <div id="bible-quiz-game" style="display:none">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+                <div><strong id="bible-quiz-player"></strong></div>
+                <div style="color:var(--text-muted)">Question <span id="bible-quiz-progress">1</span> of 10</div>
+              </div>
+              <div id="bible-quiz-question" style="font-weight:700;font-size:1rem;margin-bottom:16px"></div>
+              <div id="bible-quiz-options" style="display:grid;gap:10px"></div>
+              <div id="bible-quiz-feedback" style="margin-top:14px;min-height:24px;font-weight:600"></div>
+              <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+                <div id="bible-quiz-score" style="color:var(--text-muted)"></div>
+                <button id="bible-quiz-next" class="btn btn-outline" type="button" style="display:none">Next Question</button>
+              </div>
+            </div>
+
+            <div id="bible-quiz-results" style="display:none">
+              <h4 style="font-size:1.05rem;font-weight:700;margin-bottom:10px">Game Complete</h4>
+              <div id="bible-quiz-results-content" style="color:var(--text-muted);line-height:1.7"></div>
+              <div style="margin-top:16px">
+                <button id="bible-quiz-play-again" class="btn btn-primary" type="button">Play Again</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card fade-in" style="padding:24px;border:1px solid var(--border);border-radius:var(--radius);margin-top:24px">
+            <h4 style="font-size:1.05rem;font-weight:700;margin-bottom:10px">🧮 Quick Math Challenge</h4>
+            <p style="color:var(--text-muted);margin-bottom:16px;line-height:1.7">Try a fresh round of 10 random objective math questions every time you play.</p>
+
+            <div id="math-quiz-intro">
+              <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+                <input id="math-quiz-username" class="form-input" type="text" placeholder="Enter your name" style="max-width:240px" />
+                <button id="math-quiz-start" class="btn btn-primary" type="button">Start Math Game</button>
+              </div>
+              <div id="math-quiz-message" style="margin-top:12px;color:var(--text-muted);font-size:.92rem"></div>
+            </div>
+
+            <div id="math-quiz-game" style="display:none">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+                <div><strong id="math-quiz-player"></strong></div>
+                <div style="color:var(--text-muted)">Question <span id="math-quiz-progress">1</span> of 10</div>
+              </div>
+              <div id="math-quiz-question" style="font-weight:700;font-size:1rem;margin-bottom:16px"></div>
+              <div id="math-quiz-options" style="display:grid;gap:10px"></div>
+              <div id="math-quiz-feedback" style="margin-top:14px;min-height:24px;font-weight:600"></div>
+              <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+                <div id="math-quiz-score" style="color:var(--text-muted)"></div>
+                <button id="math-quiz-next" class="btn btn-outline" type="button" style="display:none">Next Question</button>
+              </div>
+            </div>
+
+            <div id="math-quiz-results" style="display:none">
+              <h4 style="font-size:1.05rem;font-weight:700;margin-bottom:10px">Math Challenge Complete</h4>
+              <div id="math-quiz-results-content" style="color:var(--text-muted);line-height:1.7"></div>
+              <div style="margin-top:16px">
+                <button id="math-quiz-play-again" class="btn btn-primary" type="button">Play Again</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card fade-in" style="padding:24px;border:1px solid var(--border);border-radius:var(--radius);margin-top:24px">
+            <h4 style="font-size:1.05rem;font-weight:700;margin-bottom:10px">✍️ Quick English Challenge</h4>
+            <p style="color:var(--text-muted);margin-bottom:16px;line-height:1.7">Try a fresh round of 10 random English objective questions every time you play.</p>
+
+            <div id="english-quiz-intro">
+              <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+                <input id="english-quiz-username" class="form-input" type="text" placeholder="Enter your name" style="max-width:240px" />
+                <button id="english-quiz-start" class="btn btn-primary" type="button">Start English Game</button>
+              </div>
+              <div id="english-quiz-message" style="margin-top:12px;color:var(--text-muted);font-size:.92rem"></div>
+            </div>
+
+            <div id="english-quiz-game" style="display:none">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+                <div><strong id="english-quiz-player"></strong></div>
+                <div style="color:var(--text-muted)">Question <span id="english-quiz-progress">1</span> of 10</div>
+              </div>
+              <div id="english-quiz-question" style="font-weight:700;font-size:1rem;margin-bottom:16px"></div>
+              <div id="english-quiz-options" style="display:grid;gap:10px"></div>
+              <div id="english-quiz-feedback" style="margin-top:14px;min-height:24px;font-weight:600"></div>
+              <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+                <div id="english-quiz-score" style="color:var(--text-muted)"></div>
+                <button id="english-quiz-next" class="btn btn-outline" type="button" style="display:none">Next Question</button>
+              </div>
+            </div>
+
+            <div id="english-quiz-results" style="display:none">
+              <h4 style="font-size:1.05rem;font-weight:700;margin-bottom:10px">English Challenge Complete</h4>
+              <div id="english-quiz-results-content" style="color:var(--text-muted);line-height:1.7"></div>
+              <div style="margin-top:16px">
+                <button id="english-quiz-play-again" class="btn btn-primary" type="button">Play Again</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </div><!-- /page-dashboard -->
+
+    <!-- ============================================================
+         PAGE: FAQ
+    ============================================================ -->
+    <div id="page-faq" class="page">
+      <section class="section">
+        <div class="container" style="max-width:800px">
+          <div class="section-head center fade-in">
+            <div class="section-label">Help Centre</div>
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <p class="section-subtitle">Find quick answers to common questions about the DLHS Smart Library, resource access, course enrollment, and technical support.</p>
+          </div>
+
+          <!-- General -->
+          <h3 class="fade-in" style="font-size:.9rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:16px">General Questions</h3>
+
+          <div class="faq-item fade-in delay-1">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              What is the DLHS Owerri Smart Library?
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">The DLHS Owerri Smart Library is a centralized digital learning hub designed to provide students and educators at DLHS Owerri with easy access to a wide range of educational resources, including e-notes, textbooks, novels, instructional videos, past examination questions, and interactive learning materials. It supports continuous learning both inside and outside the physical classroom.</div>
+          </div>
+
+          <div class="faq-item fade-in delay-2">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              Who can use the DLHS Smart Library?
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">The Smart Library is primarily designed for students (JSS1–SS3) and educators at DLHS Owerri. However, certain public resources are accessible to prospective students, parents, and the general public. Registered DLHS students and staff get full, unrestricted access to all library resources and courses free of charge.</div>
+          </div>
+
+          <div class="faq-item fade-in delay-3">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              Is access to the Smart Library completely free?
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">Yes! All resources, courses, e-notes, textbooks, and video content on the DLHS Smart Library are completely free for all registered students and educators at DLHS Owerri. There are no subscription fees, no premium tiers, and no hidden costs. The library is fully funded by the school and its institutional partners as part of its commitment to accessible quality education.</div>
+          </div>
+
+          <div class="faq-item fade-in delay-1">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              Can I access the library from home or off-campus?
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">Absolutely. The DLHS Smart Library is built to support learning from anywhere, at any time. You can access all resources using any internet-connected device — laptop, tablet, or smartphone — whether you are at home, in school, or anywhere else. Some resources also support offline downloading for use without an internet connection.</div>
+          </div>
+
+          <h3 class="fade-in" style="font-size:.9rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:16px;margin-top:32px">Library Resources</h3>
+
+          <div class="faq-item fade-in delay-2">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              What types of resources are available in the library?
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">The library currently hosts over 12,000 resources including e-textbooks (covering all WAEC and NECO subjects), structured e-notes organized by subject and class level, WAEC/NECO/JAMB past question papers, prescribed literature novels with study guides, educational video lectures and documentaries, interactive quizzes and practice tests, and academic journals for research purposes.</div>
+          </div>
+
+          <div class="faq-item fade-in delay-3">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              Can I download resources to read offline?
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">Yes, most PDF-based resources (e-notes, textbooks, past questions) can be downloaded directly to your device for offline reading. Video content may be streamed online only due to file size restrictions. We recommend downloading materials over a stable Wi-Fi connection before travelling to areas with limited data access.</div>
+          </div>
+
+          <div class="faq-item fade-in delay-1">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              How often is new content added to the library?
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">New content is added on a rolling basis throughout the academic year. Major updates typically occur at the start of each term, when teacher-uploaded notes and new video lectures are published. We also add new past question papers immediately after each WAEC/NECO examination season. Teachers can upload new materials at any time through the educator portal.</div>
+          </div>
+
+          <h3 class="fade-in" style="font-size:.9rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:16px;margin-top:32px">Technical Support</h3>
+
+          <div class="faq-item fade-in delay-2">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              I forgot my login credentials. How do I recover my account?
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">You can reset your password using the "Forgot Password" link on the login page. A password reset link will be sent to your registered school email address. If you do not have access to your school email, please visit the ICT Centre on campus or contact the library admin team at library@dlhsowerri.edu.ng for manual account recovery assistance.</div>
+          </div>
+
+          <div class="faq-item fade-in delay-3">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              The website is slow or not loading properly. What should I do?
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">First, try refreshing the page or clearing your browser's cache. Ensure your internet connection is stable. The platform is optimized for modern browsers (Chrome, Firefox, Edge, Safari) — update your browser if using an older version. If the problem persists, please contact our technical support team via the Contact page or call the ICT helpdesk during school hours.</div>
+          </div>
+
+          <!-- CTA -->
+          <div class="fade-in mt-32" style="background:var(--primary-light);border:1px solid rgba(0,148,220,.2);border-radius:var(--radius);padding:32px;text-align:center">
+            <h3 style="font-weight:700;margin-bottom:8px">Still have questions?</h3>
+            <p class="text-muted" style="margin-bottom:20px">Our support team is available Monday–Friday, 8:00 AM – 5:00 PM to assist you.</p>
+            <a class="btn btn-primary" onclick="showPage('contact')">Contact Support Team</a>
+          </div>
+
+        </div>
+      </section>
+    </div><!-- /page-faq -->
+
+    <!-- ============================================================
+         PAGE: ABOUT
+    ============================================================ -->
+    <div id="page-about" class="page">
+
+      <!-- About Hero -->
+      <div class="about-hero">
+        <div class="about-hero-decoration"></div>
+        <div class="about-hero-content fade-in">
+          <div class="section-label" style="color:rgba(0,148,220,.8)">Our Story</div>
+          <h1>Empowering Academic Excellence Through Digital Innovation</h1>
+          <p>The DLHS Owerri Digital Learning Hub was born from a simple but powerful belief: every student, regardless of circumstance, deserves access to high-quality educational resources. We built the Smart Library to make that vision a reality.</p>
+        </div>
+      </div>
+
+      <!-- Mission & Vision -->
+      <section class="section">
+        <div class="container">
+          <div class="grid-2">
+            <div class="fade-in-left">
+              <img src="https://picsum.photos/seed/about1/700/500" alt="Students using the digital library" style="border-radius:var(--radius);width:100%;aspect-ratio:4/3;object-fit:cover" loading="lazy">
+            </div>
+            <div class="fade-in-right" style="display:flex;flex-direction:column;justify-content:center">
+              <div class="section-label">Who We Are</div>
+              <h2 class="section-title">A Digital Hub Built for the Future of Learning</h2>
+              <p style="color:var(--text-muted);line-height:1.75;margin-bottom:20px">The DLHS Owerri Smart Library is the digital arm of the Deeper Life High School, Owerri Campus' academic support infrastructure. Established to bridge the gap between traditional classroom learning and modern digital education, our platform can serve over 1,000 students and 60+ educators across all academic departments.</p>
+              <p style="color:var(--text-muted);line-height:1.75;margin-bottom:28px">We work in close collaboration with subject teachers to ensure that every resource uploaded to our platform is curriculum-aligned, accurate, and pedagogically sound. Our growing collection is continuously curated, updated, and expanded to meet the evolving needs of our academic community.</p>
+              <div style="display:flex;gap:12px">
+                <a class="btn btn-primary" onclick="showPage('contact')">Get in Touch</a>
+                <a class="btn btn-outline" onclick="showPage('library')">Explore Library</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Core Values -->
+      <section class="section alt-bg">
+        <div class="container">
+          <div class="section-head center fade-in">
+            <div class="section-label">Our Foundation</div>
+            <h2 class="section-title">The Values We Stand By</h2>
+          </div>
+          <div class="grid-2">
+            <div class="value-item fade-in delay-1">
+              <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+              <div>
+                <div class="value-title">Academic Integrity</div>
+                <div class="value-text">Every resource on our platform is vetted by subject experts and aligned to the national curriculum. We do not compromise on accuracy or quality.</div>
+              </div>
+            </div>
+            <div class="value-item fade-in delay-2">
+              <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+              <div>
+                <div class="value-title">Inclusive Access</div>
+                <div class="value-text">We believe education is a right, not a privilege. Every student, regardless of background or location, deserves equal access to quality learning materials.</div>
+              </div>
+            </div>
+            <div class="value-item fade-in delay-1">
+              <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+              <div>
+                <div class="value-title">Continuous Improvement</div>
+                <div class="value-text">We regularly update our resources, introduce new features, and listen to student and teacher feedback to ensure our platform is always improving.</div>
+              </div>
+            </div>
+            <div class="value-item fade-in delay-2">
+              <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+              <div>
+                <div class="value-title">Data-Informed Learning</div>
+                <div class="value-text">We track learning patterns and resource usage to provide educators with insights that help them better support their students both in and out of class.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Team -->
+      <!-- <section class="section">
+        <div class="container">
+          <div class="section-head center fade-in">
+            <div class="section-label">The People Behind It</div>
+            <h2 class="section-title">Meet the Team</h2>
+            <p class="section-subtitle">Our dedicated team of educators, technologists, and administrators work tirelessly to ensure the Smart Library serves your learning needs.</p>
+          </div>
+          <div class="grid-4">
+            <div class="team-card fade-in delay-1">
+              <img class="team-avatar" src="https://picsum.photos/seed/team1/200/200" alt="Principal" loading="lazy">
+              <div class="team-name">Dr. Chukwudi Nnabuchi</div>
+              <div class="team-role">Principal / Patron</div>
+              <div class="team-bio">Advocates for technology-enhanced education and oversees the strategic direction of the Smart Library initiative.</div>
+            </div>
+            <div class="team-card fade-in delay-2">
+              <img class="team-avatar" src="https://picsum.photos/seed/team2/200/200" alt="Library Director" loading="lazy">
+              <div class="team-name">Mrs. Chioma Okonkwo</div>
+              <div class="team-role">Digital Library Director</div>
+              <div class="team-bio">Manages all digital resource acquisition, curation, and ensures content quality meets academic standards.</div>
+            </div>
+            <div class="team-card fade-in delay-3">
+              <img class="team-avatar" src="https://picsum.photos/seed/team3/200/200" alt="ICT Lead" loading="lazy">
+              <div class="team-name">Mr. Kingsley Obi</div>
+              <div class="team-role">ICT Lead / Developer</div>
+              <div class="team-bio">Maintains the platform infrastructure, ensures 99.9% uptime, and develops new features based on user needs.</div>
+            </div>
+            <div class="team-card fade-in delay-4">
+              <img class="team-avatar" src="https://picsum.photos/seed/team4/200/200" alt="Content Coordinator" loading="lazy">
+              <div class="team-name">Miss Adaora Eneh</div>
+              <div class="team-role">Content & Curriculum Lead</div>
+              <div class="team-bio">Works with subject teachers to develop, review, and upload structured e-notes and course materials.</div>
+            </div>
+          </div>
+        </div>
+      </section> -->
+
+      <!-- Timeline / History -->
+      <!-- <section class="section alt-bg">
+        <div class="container" style="max-width:700px">
+          <div class="section-head fade-in">
+            <div class="section-label">Our Journey</div>
+            <h2 class="section-title">How We Got Here</h2>
+          </div>
+          <div class="timeline fade-in">
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-year">2019</div>
+              <div class="timeline-title">The Idea is Born</div>
+              <div class="timeline-text">School administration identifies the need for a digital resource centre after students report difficulty accessing textbooks during the COVID-19 pandemic period.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-year">2020</div>
+              <div class="timeline-title">First Digital Resources Uploaded</div>
+              <div class="timeline-text">A small team of teachers begins digitizing class notes and uploading PDFs to a basic school intranet. 200 students access resources in the first month.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-year">2021</div>
+              <div class="timeline-title">Platform Launch</div>
+              <div class="timeline-text">The DLHS Digital Learning Hub officially launches with 500 resources, a student portal, and its first 10 online courses — serving over 1,200 students.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-year">2022</div>
+              <div class="timeline-title">Video Library Added</div>
+              <div class="timeline-text">The video lecture library goes live with 200 professionally recorded lessons. Student engagement doubles within the first term after launch.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-year">2023</div>
+              <div class="timeline-title">12,000+ Resources Milestone</div>
+              <div class="timeline-text">The library surpasses 12,000 resources, serving 4,800+ students and receiving recognition from the Imo State Ministry of Education for innovation.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-year">2025</div>
+              <div class="timeline-title">Smart Library 2.0 Launches</div>
+              <div class="timeline-text">The fully redesigned Smart Library platform launches with personalized dashboards, mobile optimization, and an expanded educator content management system.</div>
+            </div>
+          </div>
+        </div>
+      </section> -->
+
+    </div><!-- /page-about -->
+
+    <!-- ============================================================
+         PAGE: CONTACT
+    ============================================================ -->
+    <div id="page-contact" class="page">
+      <section class="section">
+        <div class="container">
+          <div class="section-head fade-in">
+            <div class="section-label">Get In Touch</div>
+            <h2 class="section-title">Contact the Smart Library Team</h2>
+          </div>
+
+          <div class="contact">
+            <!-- Left: Contact info -->
+            <div class="fade-in">
+              <h2 class="contact-info h2" style="font-size:1.4rem;font-weight:700;margin-bottom:14px">We're Here to Help</h2>
+              <p style="color:var(--text-muted);margin-bottom:32px;line-height:1.75">Whether you need help with access, have a question about our resources, want to contribute content, or simply want to learn more about the Smart Library — reach out and we'll respond within 24 hours on school days.</p>
+
+              <div class="contact-detail">
+                <div class="contact-detail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+                <div>
+                  <div class="contact-detail-label">Visit Us</div>
+                  <div class="contact-detail-value">DLHS Campus, ICT Centre<br>Owerri, Imo State, Nigeria</div>
+                </div>
+              </div>
+
+              <div class="contact-detail">
+                <div class="contact-detail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.18 19.79 19.79 0 01.22 4.6 2 2 0 012.18 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9a16 16 0 006 6l.44-.44a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></div>
+                <div>
+                  <div class="contact-detail-label">Call / WhatsApp</div>
+                  <div class="contact-detail-value">+234 909 170 6766</div>
+                </div>
+              </div>
+
+              <div class="contact-detail">
+                <div class="contact-detail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+                <div>
+                  <div class="contact-detail-label">Email</div>
+                  <div class="contact-detail-value">godfirstonuoha_owerri@deeperlifehighschool.org</div>
+                </div>
+              </div>
+
+              <div class="contact-detail">
+                <div class="contact-detail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+                <div>
+                  <div class="contact-detail-label">Library Hours</div>
+                  <div class="contact-detail-value">Mon–Fri: 8:00 AM – 6:00 PM<br>Saturday: 9:00 AM – 2:00 PM</div>
+                </div>
+              </div>
+
+              <!-- Map placeholder -->
+              <div class="map-placeholder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48" style="opacity:.3"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>DLHS Owerri Campus, Imo State, Nigeria</span>
+                <span style="font-size:.78rem;color:var(--text-muted)">Interactive map coming soon</span>
+              </div>
+            </div>
+
+            <!-- Right: Contact Form -->
+            <!-- <div class="fade-in-right">
+              <div class="card" style="padding:36px">
+                <h3 style="font-weight:700;font-size:1.2rem;margin-bottom:6px">Send Us a Message</h3>
+                <p style="color:var(--text-muted);font-size:.875rem;margin-bottom:28px">Fill in the form below and a member of our team will get back to you within 24 hours.</p>
+
+                <form onsubmit="handleFormSubmit(event)">
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label class="form-label">First Name *</label>
+                      <input class="form-input" type="text" placeholder="e.g. Chukwuemeka" required />
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Last Name *</label>
+                      <input class="form-input" type="text" placeholder="e.g. Obi" required />
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label">Email Address *</label>
+                    <input class="form-input" type="email" placeholder="your.email@example.com" required />
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <input class="form-input" type="tel" placeholder="+234 000 000 0000" />
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label">I am a…</label>
+                    <select class="form-select">
+                      <option value="">Select your role</option>
+                      <option>Student (JSS1–JSS3)</option>
+                      <option>Student (SS1–SS3)</option>
+                      <option>Teacher / Educator</option>
+                      <option>Parent / Guardian</option>
+                      <option>School Administrator</option>
+                      <option>Other</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label">Subject / Topic</label>
+                    <select class="form-select">
+                      <option value="">What is this about?</option>
+                      <option>Account & Access Issues</option>
+                      <option>Library Resources</option>
+                      <option>Course Enrollment</option>
+                      <option>Technical Support</option>
+                      <option>Content Contribution</option>
+                      <option>Partnership Enquiry</option>
+                      <option>General Feedback</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label">Your Message *</label>
+                    <textarea class="form-textarea" placeholder="Please describe your question or request in detail. Include your student or staff ID if applicable." required></textarea>
+                    <div class="form-hint">We aim to respond within 24 hours on school days.</div>
+                  </div>
+
+                  <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">
+                    Send Message
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                  </button>
+                </form>
+              </div>
+            </div> -->
+          </div>
+        </div>
+      </section>
+    </div><!-- /page-contact -->
+
+    <!-- ============================================================
+         FOOTER
+    ============================================================ -->
+    <footer>
+      <span>&copy; <script>document.write(new Date().getFullYear())</script> DLHS Owerri Smart Library. All rights reserved.</span>
+    </footer>
+
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<!-- ============================================================
+     SUCCESS TOAST
+============================================================ -->
+<div id="toast" style="
+  position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(80px);
+  background:#1e1e1c; color:#fff; padding:14px 24px;
+  border-radius:40px; font-size:.875rem; font-weight:500;
+  box-shadow:0 8px 32px rgba(0,0,0,.3); z-index:9998;
+  transition:transform .4s cubic-bezier(.4,0,.2,1), opacity .4s ease;
+  opacity:0; pointer-events:none; white-space:nowrap;
+">✅ &nbsp; Message sent successfully!</div>
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script>
+  /* ——— Preloader ——— */
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('preloader').classList.add('hidden');
+      // Trigger visible animations after load
+      triggerFadeIn();
+    }, 1800);
+  });
+
+  /* ——— Page Navigation ——— */
+  function showPage(id) {
+    // Hide all pages
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    // Show target
+    const target = document.getElementById('page-' + id);
+    if (target) target.classList.add('active');
+
+    // Update nav active states
+    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+    const activeLink = document.querySelector(`.nav-link[data-page="${id}"]`);
+    if (activeLink) activeLink.classList.add('active');
+
+    // Close sidebar on mobile
+    closeSidebar();
+
+    // Scroll to top of main
+    document.getElementById('main').scrollTop = 0;
+    window.scrollTo(0, 0);
+
+    // Trigger animations for newly visible page
+    setTimeout(triggerFadeIn, 100);
+    // Animate counters on home
+    if (id === 'home') animateCounters();
+  }
+
+  /* ——— Sidebar toggle (mobile) ——— */
+  function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('open');
+    document.getElementById('overlay').classList.toggle('show');
+  }
+  function closeSidebar() {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('overlay').classList.remove('show');
+  }
+
+  /* ——— Dark/Light Mode ——— */
+  const themeBtn = document.getElementById('theme-toggle');
+  function toggleTheme() {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    themeBtn.classList.toggle('dark', !isDark);
+    localStorage.setItem('dlhs-theme', isDark ? 'light' : 'dark');
+  }
+  // Restore saved theme
+  const savedTheme = localStorage.getItem('dlhs-theme');
+  if (savedTheme === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    themeBtn.classList.add('dark');
+  }
+
+  /* ——— Topbar scroll effect ——— */
+  window.addEventListener('scroll', () => {
+    document.getElementById('topbar').classList.toggle('scrolled', window.scrollY > 20);
+    // Back to top
+    document.getElementById('back-top').classList.toggle('visible', window.scrollY > 300);
+    // Trigger fade-in
+    triggerFadeIn();
+  });
+  function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+  /* ——— Fade-in scroll animation ——— */
+  function triggerFadeIn() {
+    const elements = document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right');
+    elements.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight - 60) {
+        el.classList.add('visible');
+      }
+    });
+  }
+  // Initial trigger
+  setTimeout(triggerFadeIn, 200);
+
+  /* ——— Hero Slider ——— */
+  let heroIndex = 0;
+  let heroTimer;
+
+  function goToSlide(n) {
+    const slides = document.querySelectorAll('.hero-slide');
+    const dots   = document.querySelectorAll('#hero-dots .slider-dot');
+    slides.forEach(s => s.classList.remove('active'));
+    dots.forEach(d  => d.classList.remove('active'));
+    heroIndex = (n + slides.length) % slides.length;
+    slides[heroIndex].classList.add('active');
+    dots[heroIndex].classList.add('active');
+  }
+  function heroSlide(dir) {
+    clearInterval(heroTimer);
+    goToSlide(heroIndex + dir);
+    startHeroAuto();
+  }
+  function startHeroAuto() {
+    heroTimer = setInterval(() => goToSlide(heroIndex + 1), 5000);
+  }
+  startHeroAuto();
+
+  /* ——— Testimonial Slider ——— */
+  let tIndex = 0;
+  let tTimer;
+
+  function goToTestimonial(n) {
+    const slides = document.querySelectorAll('.testimonial-slide');
+    const dots   = document.querySelectorAll('#t-dots .t-dot');
+    tIndex = (n + slides.length) % slides.length;
+    document.getElementById('t-track').style.transform = `translateX(-${tIndex * 100}%)`;
+    dots.forEach(d => d.classList.remove('active'));
+    dots[tIndex].classList.add('active');
+  }
+  function startTAuto() {
+    tTimer = setInterval(() => goToTestimonial(tIndex + 1), 6000);
+  }
+  startTAuto();
+
+  /* ——— FAQ Accordion ——— */
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    // Open clicked (if it was closed)
+    if (!isOpen) item.classList.add('open');
+  }
+
+  /* ——— Category Pills (toggle active) ——— */
+  document.querySelectorAll('.pill').forEach(pill => {
+    pill.addEventListener('click', function() {
+      const parent = this.closest('.category-pills');
+      parent.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  /* ——— Library class filter ——— */
+  const libraryClassSelect = document.getElementById('library-class-select');
+  const librarySearchInput = document.getElementById('library-search-input');
+  const librarySearchClear = document.getElementById('library-search-clear');
+  const libraryEmptyState = document.getElementById('library-empty-state');
+  const libraryNotesSection = document.getElementById('library-notes-section');
+  const libraryNotesGrid = document.getElementById('library-notes-grid');
+  let librarySearchTerm = '';
+
+  const libraryNotesData = {
+    'BASIC 7': [
+      'ARTIFICIAL INTELLIGENCE','BUSINESS STUDIES','CHRISTIAN RELIGIOUS STUDIES','CULTURAL AND CREATIVE ARTS','DIGITAL TECHNOLOGY','ENGLISH LANGUAGE','FASHION DESIGN & GARMENT MAKING','FRENCH LANGUAGE','HISTORY','IGBO LANGUAGE','INTERMEDIATE SCIENCE','LEADERSHIP & ENTREPRENEURSHIP TRAINING','LIVESTOCK FARMING','MATHEMATICS','MUSIC','PHYSICAL AND HEALTH EDUCATION','SOCIAL & CITIZENSHIP STUDIES'
+    ],
+    'BASIC 8': [
+      'AGRICULTURAL SCIENCE','BASIC SCIENCE','BASIC TECHNOLOGY','BUSINESS STUDIES','CHRISTIAN RELIGIOUS STUDIES','CIVIC EDUCATION','CULTURAL AND CREATIVE ARTS','DIGITAL TECHNOLOGY','ENGLISH LANGUAGE','FRENCH LANGUAGE','HISTORY','HOME ECONOMICS','IGBO LANGUAGE','MATHEMATICS','MUSIC','PHYSICAL AND HEALTH EDUCATION','SOCIAL STUDIES','LEADERSHIP & ENTREPRENEURSHIP TRAINING'
+    ],
+    'BASIC 9': [
+      'AGRICULTURAL SCIENCE','BASIC SCIENCE','BASIC TECHNOLOGY','BUSINESS STUDIES','CHRISTIAN RELIGIOUS STUDIES','CIVIC EDUCATION','COMPUTER STUDIES','CULTURAL AND CREATIVE ARTS','ENGLISH LANGUAGE','FRENCH LANGUAGE','HISTORY','HOME ECONOMICS','IGBO LANGUAGE','MATHEMATICS','MUSIC','PHYSICAL AND HEALTH EDUCATION','SOCIAL STUDIES','LEADERSHIP & ENTREPRENEURSHIP TRAINING'
+    ],
+    'SS 1': [
+      'BIOLOGY','CHEMISTRY','CITIZENSHIP AND HERITAGE STUDIES','DIGITAL TECHNOLOGY','ECONOMICS','ENGLISH LANGUAGE','FASHION DESIGN AND GARMENT MAKING','FOOD AND NUTRITION','FURTHER MATHS','GEOGRAPHY','LET','LIVESTOCK FARMING','MATHEMATICS','PHYSICS','ROBOTICS AND A.I.','TECHNICAL DRAWING','CATERING CRAFT PRACTICE','VISUAL ART'
+    ],
+    'SS 2': [
+      'AGRICULTURAL SCIENCE','BIOLOGY','CATERING CRAFT PRACTICE','CHEMISTRY','CITIZENSHIP AND HERITAGE STUDIES','CIVIC EDUCATION','DIGITAL TECHNOLOGY','ECONOMICS','ENGLISH LANGUAGE','FASHION DESIGN AND GARMENT MAKING','FOOD AND NUTRITION','FURTHER MATHS','GEOGRAPHY','LET','LIVESTOCK FARMING','MARKETING','MATHEMATICS','PHYSICS','ROBOTICS AND A.I.','TECHNICAL DRAWING','VISUAL ART'
+    ],
+    'SS 3': [
+      'AGRICULTURAL SCIENCE','BIOLOGY','CATERING CRAFT PRACTICE','CHEMISTRY','CITIZENSHIP AND HERITAGE STUDIES','CIVIC EDUCATION','DIGITAL TECHNOLOGY','ECONOMICS','ENGLISH LANGUAGE','FASHION DESIGN AND GARMENT MAKING','FOOD AND NUTRITION','FURTHER MATHS','GEOGRAPHY','LET','LIVESTOCK FARMING','MARKETING','MATHEMATICS','PHYSICS','ROBOTICS AND A.I.','TECHNICAL DRAWING','VISUAL ART'
+    ]
+  };
+
+  const defaultPdfUrl = './docs/DLHS%20OWERRI%20SMART%20LIBRARY.pdf';
+
+  function buildPdfUrl(fileName) {
+    if (!fileName) return defaultPdfUrl;
+    const normalizedName = fileName.replace(/\\/g, '/').trim();
+    const cleanName = normalizedName.replace(/^\.\/docs\//i, '').replace(/^docs\//i, '');
+    return `./docs/${encodeURIComponent(cleanName)}`;
+  }
+
+  function resolvePdfUrl(subject, selectedClass) {
+    if (selectedClass && subject) {
+      const normalizedClass = selectedClass.toUpperCase().replace(/\s+/g, '-');
+      const normalizedSubject = subject.toUpperCase().replace(/\s+/g, '-');
+      const generatedName = `${normalizedClass}-${normalizedSubject}.pdf`;
+      return buildPdfUrl(generatedName);
+    }
+
+    return defaultPdfUrl;
+  }
+
+  function getFilteredLibraryNotes(selectedClass) {
+    const notes = libraryNotesData[selectedClass] || [];
+    const searchTerm = librarySearchTerm.trim().toLowerCase();
+    if (!searchTerm) return notes;
+    return notes.filter(subject => {
+      const searchText = `${subject} ${selectedClass}`.toLowerCase();
+      return searchText.includes(searchTerm);
+    });
+  }
+
+  async function renderLibraryNotes(selectedClass) {
+    libraryNotesGrid.innerHTML = '';
+    const filteredNotes = getFilteredLibraryNotes(selectedClass);
+    if (!filteredNotes.length) {
+      const message = librarySearchTerm.trim()
+        ? 'No matching e-notes were found for this search.'
+        : 'No e-notes are available for this class yet.';
+      libraryNotesGrid.innerHTML = `<div style="grid-column:1/-1;padding:32px;text-align:center;color:var(--text-muted)">${message}</div>`;
+      return;
+    }
+
+    for (const subject of filteredNotes) {
+      const card = document.createElement('div');
+      card.className = 'card resource-card';
+      card.innerHTML = `
+        <div class="card-body">
+          <div class="card-tag">${subject}</div>
+          <div class="card-title">${subject} — ${selectedClass}</div>
+          <div class="card-text">Downloadable e-notes for ${subject} (PDF).</div>
+          <div style="margin-top:12px"><a class="btn btn-primary" href="${defaultPdfUrl}" target="_blank" rel="noopener">View Book</a></div>
+        </div>
+      `;
+      libraryNotesGrid.appendChild(card);
+
+      const viewBookLink = card.querySelector('a.btn.btn-primary');
+      if (viewBookLink) {
+        const resolvedUrl = resolvePdfUrl(subject, selectedClass);
+        viewBookLink.setAttribute('href', resolvedUrl);
+      }
+    }
+  }
+
+  async function updateLibraryView() {
+    const selectedClass = libraryClassSelect.value;
+    const hasClass = selectedClass && libraryNotesData[selectedClass];
+    libraryEmptyState.style.display = hasClass ? 'none' : 'flex';
+    libraryNotesSection.style.display = hasClass ? 'block' : 'none';
+    if (hasClass) {
+      document.getElementById('library-notes-title').textContent = `📄 E-Notes & Study Materials — ${selectedClass}`;
+      await renderLibraryNotes(selectedClass);
+    }
+  }
+
+  function clearLibrarySearch() {
+    if (librarySearchInput) {
+      librarySearchInput.value = '';
+      librarySearchTerm = '';
+      if (librarySearchClear) librarySearchClear.style.display = 'none';
+      if (libraryClassSelect && libraryClassSelect.value && libraryNotesData[libraryClassSelect.value]) {
+        void renderLibraryNotes(libraryClassSelect.value);
+      }
+    }
+  }
+
+  if (libraryClassSelect) {
+    libraryClassSelect.addEventListener('change', () => {
+      void updateLibraryView();
+    });
+  }
+
+  if (librarySearchInput) {
+    librarySearchInput.addEventListener('input', function() {
+      librarySearchTerm = this.value;
+      if (librarySearchClear) {
+        librarySearchClear.style.display = this.value ? 'inline-flex' : 'none';
+      }
+      if (libraryClassSelect && libraryClassSelect.value && libraryNotesData[libraryClassSelect.value]) {
+        void renderLibraryNotes(libraryClassSelect.value);
+      }
+    });
+  }
+
+  /* ——— Quick Bible Quiz ——— */
+  const bibleQuizQuestions = [
+    { question: 'Who was the first man created by God?', options: ['Adam', 'Noah', 'Abraham', 'Moses'], answer: 'Adam' },
+    { question: 'What was the name of the river where Jesus was baptized?', options: ['Euphrates', 'Jordan', 'Nile', 'Tigris'], answer: 'Jordan' },
+    { question: 'Which king of Israel was known for defeating Goliath?', options: ['Saul', 'David', 'Solomon', 'Jeroboam'], answer: 'David' },
+    { question: 'Who led the Israelites out of Egypt?', options: ['Joseph', 'Joshua', 'Aaron', 'Moses'], answer: 'Moses' },
+    { question: 'What was the name of the city where Jesus was born?', options: ['Bethlehem', 'Nazareth', 'Jerusalem', 'Capernaum'], answer: 'Bethlehem' },
+    { question: 'Which apostle denied Jesus three times?', options: ['Peter', 'John', 'James', 'Philip'], answer: 'Peter' },
+    { question: 'What is the first book of the Bible?', options: ['Exodus', 'Genesis', 'Leviticus', 'Numbers'], answer: 'Genesis' },
+    { question: 'Who built the ark according to the Bible?', options: ['Noah', 'Ezekiel', 'Elijah', 'Daniel'], answer: 'Noah' },
+    { question: 'Which fruit did Eve eat in the Garden of Eden?', options: ['Apple', 'Grapes', 'Fig', 'Pomegranate'], answer: 'Fig' },
+    { question: 'Who wrote most of the Psalms?', options: ['Moses', 'David', 'Solomon', 'Isaiah'], answer: 'David' },
+    { question: 'Which angel announced the birth of Jesus to Mary?', options: ['Gabriel', 'Michael', 'Raphael', 'Uriel'], answer: 'Gabriel' },
+    { question: 'What miracle did Jesus perform at the wedding in Cana?', options: ['Raised the dead', 'Turned water into wine', 'Walked on water', 'Fed 5,000'], answer: 'Turned water into wine' },
+    { question: 'Who was known as the wise king of Israel?', options: ['Saul', 'Solomon', 'Ahab', 'Hezekiah'], answer: 'Solomon' },
+    { question: 'Which book comes after Proverbs in the Bible?', options: ['Ecclesiastes', 'Ruth', 'Song of Solomon', 'Jonah'], answer: 'Ecclesiastes' },
+    { question: 'Who was thrown into the lions\' den?', options: ['Daniel', 'Joseph', 'Jeremiah', 'Isaiah'], answer: 'Daniel' }
+  ];
+
+  const bibleQuizStartBtn = document.getElementById('bible-quiz-start');
+  const bibleQuizPlayAgainBtn = document.getElementById('bible-quiz-play-again');
+  const bibleQuizUsernameInput = document.getElementById('bible-quiz-username');
+  const bibleQuizIntro = document.getElementById('bible-quiz-intro');
+  const bibleQuizGame = document.getElementById('bible-quiz-game');
+  const bibleQuizResults = document.getElementById('bible-quiz-results');
+  const bibleQuizMessage = document.getElementById('bible-quiz-message');
+  const bibleQuizPlayer = document.getElementById('bible-quiz-player');
+  const bibleQuizProgress = document.getElementById('bible-quiz-progress');
+  const bibleQuizQuestion = document.getElementById('bible-quiz-question');
+  const bibleQuizOptions = document.getElementById('bible-quiz-options');
+  const bibleQuizFeedback = document.getElementById('bible-quiz-feedback');
+  const bibleQuizScoreDisplay = document.getElementById('bible-quiz-score');
+  const bibleQuizNext = document.getElementById('bible-quiz-next');
+  const bibleQuizResultsContent = document.getElementById('bible-quiz-results-content');
+
+  let bibleQuizRound = [];
+  let bibleQuizCurrentIndex = 0;
+  let bibleQuizScore = 0;
+  let bibleQuizAnswered = false;
+  let bibleQuizPlayerName = '';
+
+  function shuffleArray(items) {
+    const copy = [...items];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function resetBibleQuizUI() {
+    bibleQuizFeedback.textContent = '';
+    bibleQuizNext.style.display = 'none';
+    bibleQuizOptions.innerHTML = '';
+  }
+
+  function renderBibleQuestion() {
+    resetBibleQuizUI();
+    const question = bibleQuizRound[bibleQuizCurrentIndex];
+    bibleQuizProgress.textContent = `${bibleQuizCurrentIndex + 1}`;
+    bibleQuizQuestion.textContent = `${bibleQuizCurrentIndex + 1}. ${question.question}`;
+    bibleQuizScoreDisplay.textContent = `Score: ${bibleQuizScore}/10`;
+    bibleQuizAnswered = false;
+
+    question.options.forEach(option => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'btn btn-outline';
+      button.style.justifyContent = 'flex-start';
+      button.textContent = option;
+      button.addEventListener('click', () => handleBibleAnswer(option));
+      bibleQuizOptions.appendChild(button);
+    });
+  }
+
+  function handleBibleAnswer(selectedOption) {
+    if (bibleQuizAnswered) return;
+    const question = bibleQuizRound[bibleQuizCurrentIndex];
+    bibleQuizAnswered = true;
+
+    if (selectedOption === question.answer) {
+      bibleQuizScore += 1;
+      bibleQuizFeedback.innerHTML = '<span style="color:var(--primary)">Correct! ✓</span>';
+    } else {
+      bibleQuizFeedback.innerHTML = `<span style="color:var(--accent)">Wrong! ✕ The correct answer is <strong>${question.answer}</strong>.</span>`;
+    }
+
+    bibleQuizScoreDisplay.textContent = `Score: ${bibleQuizScore}/10`;
+    bibleQuizNext.style.display = 'inline-flex';
+  }
+
+  function showBibleQuizResults() {
+    bibleQuizGame.style.display = 'none';
+    bibleQuizResults.style.display = 'block';
+    bibleQuizResultsContent.innerHTML = `
+      <strong>${bibleQuizPlayerName}</strong>, you scored <strong>${bibleQuizScore}/10</strong>.<br>
+      ${bibleQuizScore >= 8 ? 'Excellent work! You really know your Bible.' : bibleQuizScore >= 5 ? 'Good effort! Keep reading and practicing.' : 'Keep going! A little more Bible study will sharpen your memory.'}
+    `;
+  }
+
+  function startBibleQuiz() {
+    const username = bibleQuizUsernameInput.value.trim();
+    if (!username) {
+      bibleQuizMessage.textContent = 'Please enter your name to start the quiz.';
+      return;
+    }
+
+    bibleQuizPlayerName = username;
+    bibleQuizMessage.textContent = '';
+    bibleQuizRound = shuffleArray(bibleQuizQuestions).slice(0, 10);
+    bibleQuizCurrentIndex = 0;
+    bibleQuizScore = 0;
+    bibleQuizPlayer.textContent = `Player: ${username}`;
+    bibleQuizIntro.style.display = 'none';
+    bibleQuizResults.style.display = 'none';
+    bibleQuizGame.style.display = 'block';
+    renderBibleQuestion();
+  }
+
+  function nextBibleQuestion() {
+    if (bibleQuizCurrentIndex < bibleQuizRound.length - 1) {
+      bibleQuizCurrentIndex += 1;
+      renderBibleQuestion();
+    } else {
+      showBibleQuizResults();
+    }
+  }
+
+  if (bibleQuizStartBtn) {
+    bibleQuizStartBtn.addEventListener('click', startBibleQuiz);
+  }
+
+  if (bibleQuizPlayAgainBtn) {
+    bibleQuizPlayAgainBtn.addEventListener('click', () => {
+      bibleQuizIntro.style.display = 'block';
+      bibleQuizGame.style.display = 'none';
+      bibleQuizResults.style.display = 'none';
+      bibleQuizUsernameInput.value = '';
+      bibleQuizMessage.textContent = 'Start a new round with your name.';
+      bibleQuizFeedback.textContent = '';
+      bibleQuizOptions.innerHTML = '';
+      bibleQuizQuestion.textContent = '';
+      bibleQuizScoreDisplay.textContent = '';
+      bibleQuizProgress.textContent = '1';
+    });
+  }
+
+  if (bibleQuizNext) {
+    bibleQuizNext.addEventListener('click', nextBibleQuestion);
+  }
+
+  /* ——— Quick Math quiz ——— */
+  const mathQuizQuestions = [
+    { question: 'What is 7 + 8?', options: ['12', '13', '14', '15'], answer: '15' },
+    { question: 'What is 18 ÷ 3?', options: ['4', '5', '6', '7'], answer: '6' },
+    { question: 'What is 9 × 6?', options: ['48', '54', '56', '60'], answer: '54' },
+    { question: 'What is 25 - 9?', options: ['14', '15', '16', '17'], answer: '16' },
+    { question: 'What is 11 + 17?', options: ['26', '27', '28', '29'], answer: '28' },
+    { question: 'What is 40 ÷ 5?', options: ['6', '7', '8', '9'], answer: '8' },
+    { question: 'What is 4²?', options: ['8', '12', '16', '20'], answer: '16' },
+    { question: 'What is 3 × 7?', options: ['18', '20', '21', '24'], answer: '21' },
+    { question: 'What is 100 - 37?', options: ['53', '63', '73', '83'], answer: '63' },
+    { question: 'What is 12 + 15?', options: ['24', '25', '26', '27'], answer: '27' },
+    { question: 'What is 72 ÷ 8?', options: ['8', '9', '10', '11'], answer: '9' },
+    { question: 'What is 5 × 5?', options: ['20', '25', '30', '35'], answer: '25' },
+    { question: 'What is 81 ÷ 9?', options: ['7', '8', '9', '10'], answer: '9' },
+    { question: 'What is 14 + 6?', options: ['18', '19', '20', '21'], answer: '20' },
+    { question: 'What is 30 - 11?', options: ['17', '18', '19', '20'], answer: '19' }
+  ];
+
+  const mathQuizStartBtn = document.getElementById('math-quiz-start');
+  const mathQuizPlayAgainBtn = document.getElementById('math-quiz-play-again');
+  const mathQuizUsernameInput = document.getElementById('math-quiz-username');
+  const mathQuizIntro = document.getElementById('math-quiz-intro');
+  const mathQuizGame = document.getElementById('math-quiz-game');
+  const mathQuizResults = document.getElementById('math-quiz-results');
+  const mathQuizMessage = document.getElementById('math-quiz-message');
+  const mathQuizPlayer = document.getElementById('math-quiz-player');
+  const mathQuizProgress = document.getElementById('math-quiz-progress');
+  const mathQuizQuestion = document.getElementById('math-quiz-question');
+  const mathQuizOptions = document.getElementById('math-quiz-options');
+  const mathQuizFeedback = document.getElementById('math-quiz-feedback');
+  const mathQuizScoreDisplay = document.getElementById('math-quiz-score');
+  const mathQuizNext = document.getElementById('math-quiz-next');
+  const mathQuizResultsContent = document.getElementById('math-quiz-results-content');
+
+  let mathQuizRound = [];
+  let mathQuizCurrentIndex = 0;
+  let mathQuizScore = 0;
+  let mathQuizAnswered = false;
+  let mathQuizPlayerName = '';
+
+  function resetMathQuizUI() {
+    mathQuizFeedback.textContent = '';
+    mathQuizNext.style.display = 'none';
+    mathQuizOptions.innerHTML = '';
+  }
+
+  function renderMathQuestion() {
+    resetMathQuizUI();
+    const question = mathQuizRound[mathQuizCurrentIndex];
+    mathQuizProgress.textContent = `${mathQuizCurrentIndex + 1}`;
+    mathQuizQuestion.textContent = `${mathQuizCurrentIndex + 1}. ${question.question}`;
+    mathQuizScoreDisplay.textContent = `Score: ${mathQuizScore}/10`;
+    mathQuizAnswered = false;
+
+    question.options.forEach(option => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'btn btn-outline';
+      button.style.justifyContent = 'flex-start';
+      button.textContent = option;
+      button.addEventListener('click', () => handleMathAnswer(option));
+      mathQuizOptions.appendChild(button);
+    });
+  }
+
+  function handleMathAnswer(selectedOption) {
+    if (mathQuizAnswered) return;
+    const question = mathQuizRound[mathQuizCurrentIndex];
+    mathQuizAnswered = true;
+
+    if (selectedOption === question.answer) {
+      mathQuizScore += 1;
+      mathQuizFeedback.innerHTML = '<span style="color:var(--primary)">Correct! ✓</span>';
+    } else {
+      mathQuizFeedback.innerHTML = `<span style="color:var(--accent)">Wrong! ✕ The correct answer is <strong>${question.answer}</strong>.</span>`;
+    }
+
+    mathQuizScoreDisplay.textContent = `Score: ${mathQuizScore}/10`;
+    mathQuizNext.style.display = 'inline-flex';
+  }
+
+  function showMathQuizResults() {
+    mathQuizGame.style.display = 'none';
+    mathQuizResults.style.display = 'block';
+    mathQuizResultsContent.innerHTML = `
+      <strong>${mathQuizPlayerName}</strong>, you scored <strong>${mathQuizScore}/10</strong>.<br>
+      ${mathQuizScore >= 8 ? 'Excellent work! You are a math star.' : mathQuizScore >= 5 ? 'Nice job! Keep practicing and you will improve.' : 'Keep trying! More practice will sharpen your speed.'}
+    `;
+  }
+
+  function startMathQuiz() {
+    const username = mathQuizUsernameInput.value.trim();
+    if (!username) {
+      mathQuizMessage.textContent = 'Please enter your name to start the math game.';
+      return;
+    }
+
+    mathQuizPlayerName = username;
+    mathQuizMessage.textContent = '';
+    mathQuizRound = shuffleArray(mathQuizQuestions).slice(0, 10);
+    mathQuizCurrentIndex = 0;
+    mathQuizScore = 0;
+    mathQuizPlayer.textContent = `Player: ${username}`;
+    mathQuizIntro.style.display = 'none';
+    mathQuizResults.style.display = 'none';
+    mathQuizGame.style.display = 'block';
+    renderMathQuestion();
+  }
+
+  function nextMathQuestion() {
+    if (mathQuizCurrentIndex < mathQuizRound.length - 1) {
+      mathQuizCurrentIndex += 1;
+      renderMathQuestion();
+    } else {
+      showMathQuizResults();
+    }
+  }
+
+  if (mathQuizStartBtn) {
+    mathQuizStartBtn.addEventListener('click', startMathQuiz);
+  }
+
+  if (mathQuizPlayAgainBtn) {
+    mathQuizPlayAgainBtn.addEventListener('click', () => {
+      mathQuizIntro.style.display = 'block';
+      mathQuizGame.style.display = 'none';
+      mathQuizResults.style.display = 'none';
+      mathQuizUsernameInput.value = '';
+      mathQuizMessage.textContent = 'Start a new math round with your name.';
+      mathQuizFeedback.textContent = '';
+      mathQuizOptions.innerHTML = '';
+      mathQuizQuestion.textContent = '';
+      mathQuizScoreDisplay.textContent = '';
+      mathQuizProgress.textContent = '1';
+    });
+  }
+
+  if (mathQuizNext) {
+    mathQuizNext.addEventListener('click', nextMathQuestion);
+  }
+
+  /* ——— Quick English quiz ——— */
+  const englishQuizQuestions = [
+    { question: 'Choose the correct spelling.', options: ['Recieve', 'Receive', 'Receeve', 'Recive'], answer: 'Receive' },
+    { question: 'Which word is a noun?', options: ['Run', 'Quickly', 'House', 'Beautiful'], answer: 'House' },
+    { question: 'Choose the correct sentence.', options: ['She go to school.', 'She goes to school.', 'She going to school.', 'She gone to school.'], answer: 'She goes to school.' },
+    { question: 'What is the opposite of "beautiful"?', options: ['Pretty', 'Ugly', 'Lovely', 'Handsome'], answer: 'Ugly' },
+    { question: 'Which word completes the sentence: "The cat is ___ the chair."', options: ['in', 'on', 'under', 'at'], answer: 'on' },
+    { question: 'Choose the correct pronoun: "___ is my friend."', options: ['He', 'Him', 'His', 'Them'], answer: 'He' },
+    { question: 'Which is the correct plural of "child"?', options: ['Childs', 'Children', 'Childes', 'Childrens'], answer: 'Children' },
+    { question: 'What is the past tense of "go"?', options: ['Went', 'Gone', 'Going', 'Goed'], answer: 'Went' },
+    { question: 'Which word is an adjective?', options: ['Jump', 'Quickly', 'Red', 'Run'], answer: 'Red' },
+    { question: 'Choose the correct punctuation.', options: ['What a lovely day', 'What a lovely day!', 'What a lovely day?', 'What a lovely day.'], answer: 'What a lovely day!' },
+    { question: 'Which sentence is correct?', options: ['We is happy.', 'We are happy.', 'We am happy.', 'We be happy.'], answer: 'We are happy.' },
+    { question: 'What is the synonym of "big"?', options: ['Small', 'Large', 'Tiny', 'Little'], answer: 'Large' },
+    { question: 'What is the plural of "box"?', options: ['Boxs', 'Boxes', 'Boxies', 'Boxen'], answer: 'Boxes' },
+    { question: 'Choose the correct word: "I have ___ apples."', options: ['many', 'much', 'any', 'little'], answer: 'many' },
+    { question: 'Which word is a verb?', options: ['Book', 'Teacher', 'Write', 'Chair'], answer: 'Write' }
+  ];
+
+  const englishQuizStartBtn = document.getElementById('english-quiz-start');
+  const englishQuizPlayAgainBtn = document.getElementById('english-quiz-play-again');
+  const englishQuizUsernameInput = document.getElementById('english-quiz-username');
+  const englishQuizIntro = document.getElementById('english-quiz-intro');
+  const englishQuizGame = document.getElementById('english-quiz-game');
+  const englishQuizResults = document.getElementById('english-quiz-results');
+  const englishQuizMessage = document.getElementById('english-quiz-message');
+  const englishQuizPlayer = document.getElementById('english-quiz-player');
+  const englishQuizProgress = document.getElementById('english-quiz-progress');
+  const englishQuizQuestion = document.getElementById('english-quiz-question');
+  const englishQuizOptions = document.getElementById('english-quiz-options');
+  const englishQuizFeedback = document.getElementById('english-quiz-feedback');
+  const englishQuizScoreDisplay = document.getElementById('english-quiz-score');
+  const englishQuizNext = document.getElementById('english-quiz-next');
+  const englishQuizResultsContent = document.getElementById('english-quiz-results-content');
+
+  let englishQuizRound = [];
+  let englishQuizCurrentIndex = 0;
+  let englishQuizScore = 0;
+  let englishQuizAnswered = false;
+  let englishQuizPlayerName = '';
+
+  function resetEnglishQuizUI() {
+    englishQuizFeedback.textContent = '';
+    englishQuizNext.style.display = 'none';
+    englishQuizOptions.innerHTML = '';
+  }
+
+  function renderEnglishQuestion() {
+    resetEnglishQuizUI();
+    const question = englishQuizRound[englishQuizCurrentIndex];
+    englishQuizProgress.textContent = `${englishQuizCurrentIndex + 1}`;
+    englishQuizQuestion.textContent = `${englishQuizCurrentIndex + 1}. ${question.question}`;
+    englishQuizScoreDisplay.textContent = `Score: ${englishQuizScore}/10`;
+    englishQuizAnswered = false;
+
+    question.options.forEach(option => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'btn btn-outline';
+      button.style.justifyContent = 'flex-start';
+      button.textContent = option;
+      button.addEventListener('click', () => handleEnglishAnswer(option));
+      englishQuizOptions.appendChild(button);
+    });
+  }
+
+  function handleEnglishAnswer(selectedOption) {
+    if (englishQuizAnswered) return;
+    const question = englishQuizRound[englishQuizCurrentIndex];
+    englishQuizAnswered = true;
+
+    if (selectedOption === question.answer) {
+      englishQuizScore += 1;
+      englishQuizFeedback.innerHTML = '<span style="color:var(--primary)">Correct! ✓</span>';
+    } else {
+      englishQuizFeedback.innerHTML = `<span style="color:var(--accent)">Wrong! ✕ The correct answer is <strong>${question.answer}</strong>.</span>`;
+    }
+
+    englishQuizScoreDisplay.textContent = `Score: ${englishQuizScore}/10`;
+    englishQuizNext.style.display = 'inline-flex';
+  }
+
+  function showEnglishQuizResults() {
+    englishQuizGame.style.display = 'none';
+    englishQuizResults.style.display = 'block';
+    englishQuizResultsContent.innerHTML = `
+      <strong>${englishQuizPlayerName}</strong>, you scored <strong>${englishQuizScore}/10</strong>.<br>
+      ${englishQuizScore >= 8 ? 'Excellent work! Your English is strong.' : englishQuizScore >= 5 ? 'Nice effort! Keep practicing and you will improve.' : 'Keep going! More reading will help you grow.'}
+    `;
+  }
+
+  function startEnglishQuiz() {
+    const username = englishQuizUsernameInput.value.trim();
+    if (!username) {
+      englishQuizMessage.textContent = 'Please enter your name to start the English game.';
+      return;
+    }
+
+    englishQuizPlayerName = username;
+    englishQuizMessage.textContent = '';
+    englishQuizRound = shuffleArray(englishQuizQuestions).slice(0, 10);
+    englishQuizCurrentIndex = 0;
+    englishQuizScore = 0;
+    englishQuizPlayer.textContent = `Player: ${username}`;
+    englishQuizIntro.style.display = 'none';
+    englishQuizResults.style.display = 'none';
+    englishQuizGame.style.display = 'block';
+    renderEnglishQuestion();
+  }
+
+  function nextEnglishQuestion() {
+    if (englishQuizCurrentIndex < englishQuizRound.length - 1) {
+      englishQuizCurrentIndex += 1;
+      renderEnglishQuestion();
+    } else {
+      showEnglishQuizResults();
+    }
+  }
+
+  if (englishQuizStartBtn) {
+    englishQuizStartBtn.addEventListener('click', startEnglishQuiz);
+  }
+
+  if (englishQuizPlayAgainBtn) {
+    englishQuizPlayAgainBtn.addEventListener('click', () => {
+      englishQuizIntro.style.display = 'block';
+      englishQuizGame.style.display = 'none';
+      englishQuizResults.style.display = 'none';
+      englishQuizUsernameInput.value = '';
+      englishQuizMessage.textContent = 'Start a new English round with your name.';
+      englishQuizFeedback.textContent = '';
+      englishQuizOptions.innerHTML = '';
+      englishQuizQuestion.textContent = '';
+      englishQuizScoreDisplay.textContent = '';
+      englishQuizProgress.textContent = '1';
+    });
+  }
+
+  if (englishQuizNext) {
+    englishQuizNext.addEventListener('click', nextEnglishQuestion);
+  }
+
+  /* ——— Counter animation ——— */
+  function animateCounters() {
+    document.querySelectorAll('[data-count]').forEach(el => {
+      const target = parseInt(el.getAttribute('data-count'));
+      let current = 0;
+      const step = Math.ceil(target / 60);
+      const suffix = target === 98 ? '%' : '+';
+      const timer = setInterval(() => {
+        current = Math.min(current + step, target);
+        el.textContent = current.toLocaleString() + (current === target ? suffix : '');
+        if (current >= target) clearInterval(timer);
+      }, 25);
+    });
+  }
+
+  /* ——— Contact Form ——— */
+  function handleFormSubmit(e) {
+    e.preventDefault();
+    const toast = document.getElementById('toast');
+    toast.style.opacity = '1';
+    toast.style.transform = 'translateX(-50%) translateY(0)';
+    setTimeout(() => {
+      toast.style.opacity = '0';
+      toast.style.transform = 'translateX(-50%) translateY(80px)';
+    }, 3500);
+    e.target.reset();
+  }
+
+  /* ——— Initial page setup ——— */
+  // Animate counters on initial load (home page is default)
+  setTimeout(animateCounters, 2000);
+</script>
+</body>
+</html>
